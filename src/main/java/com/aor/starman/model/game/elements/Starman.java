@@ -9,6 +9,10 @@ public class Starman extends Element{
         hp = 10;
     }
 
+    public void setHp(int hp) {
+        this.hp = hp;
+    }
+
     public void hit(int damage) {
         hp -= damage;
     }
