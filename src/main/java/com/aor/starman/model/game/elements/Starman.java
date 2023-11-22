@@ -1,0 +1,27 @@
+package com.aor.starman.model.game.elements;
+
+public class Starman extends Element{
+
+    private int hp;
+
+    public Starman(int x, int y) {
+        super(x, y);
+        hp = 10;
+    }
+
+    public void hit(int damage) {
+        hp -= damage;
+    }
+
+    public void hpUp() {
+        hp++;
+    }
+
+    public int getHP() {
+    return hp;
+    }
+
+    public boolean dead() {
+        return (hp <= 0);
+    }
+}
