@@ -129,4 +129,25 @@ public class Arena {
         monsters.removeAll(guardiansToRemove);
     }
 
+    public void spawnMonster(Monster monster) {
+        monsters.add(monster);
+    }
+
+    public void spawnHeart(Heart heart) {
+        hearts.add(heart);
+    }
+
+    public void spawnStar(Star star) {
+        this.star = star;
+        int x = star.getPosition().getX();
+        int y = star.getPosition().getY();
+        Position up = new Position(x, y-1);
+        Position down = new Position(x, y+1);
+        Position left = new Position(x-1, y);
+        Position right = new Position(x+1, y);
+        if (isEmpty(up)) spawnMonster(new Guardian(up));
+        if (isEmpty(down)) spawnMonster(new Guardian(down));
+        if (isEmpty(left)) spawnMonster(new Guardian(left));
+        if (isEmpty(right)) spawnMonster(new Guardian(right));
+    }
 }
