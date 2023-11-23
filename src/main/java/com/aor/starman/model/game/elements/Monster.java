@@ -1,11 +1,19 @@
 package com.aor.starman.model.game.elements;
 
+import com.aor.starman.model.Position;
+
 public class Monster extends Element{
     private int hp;
     private int damage;
 
     public Monster(int x, int y, int hp, int damage) {
         super(x, y);
+        this.hp = hp;
+        this.damage = damage;
+    }
+
+    public Monster(Position position, int hp, int damage) {
+        super(position);
         this.hp = hp;
         this.damage = damage;
     }
