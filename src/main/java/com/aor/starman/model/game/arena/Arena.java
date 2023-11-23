@@ -3,7 +3,7 @@ package com.aor.starman.model.game.arena;
 import com.aor.starman.model.Position;
 import com.aor.starman.model.game.elements.*;
 
-import java.util.Iterator;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Arena {
@@ -120,12 +120,13 @@ public class Arena {
     }
 
     public void killGuardians() {
-        Iterator<Monster> iterator = monsters.iterator();
-        while (iterator.hasNext()) {
-            Monster monster = iterator.next();
+        List<Monster> guardiansToRemove = new ArrayList<>();
+        for (Monster monster : monsters) {
             if (monster instanceof Guardian) {
-                iterator.remove();
+                guardiansToRemove.add(monster);
             }
         }
+        monsters.removeAll(guardiansToRemove);
     }
+
 }
