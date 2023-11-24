@@ -160,4 +160,28 @@ public class Arena {
             }
         }
     }
+
+    public void bulletMoveUp() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getUp()));
+        }
+    }
+
+    public void bulletMoveDown() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getDown()));
+        }
+    }
+
+    public void bulletMoveRight() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getRight()));
+        }
+    }
+
+    public void bulletMoveLeft() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getLeft()));
+        }
+    }
 }
