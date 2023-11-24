@@ -16,7 +16,7 @@ public class Arena {
 
     private List<Wall> walls;
 
-    private List<Bullet> bullets;
+    private Bullet bullet;
 
     private List<Monster> monsters;
 
@@ -56,12 +56,12 @@ public class Arena {
         this.walls = walls;
     }
 
-    public List<Bullet> getBullets() {
-        return bullets;
+    public Bullet getBullet() {
+        return bullet;
     }
 
-    public void setBullets(List<Bullet> bullets) {
-        this.bullets = bullets;
+    public void setBullet(Bullet bullet) {
+        this.bullet = bullet;
     }
 
     public List<Monster> getMonsters() {
@@ -150,11 +150,6 @@ public class Arena {
         if (isEmpty(down)) spawnMonster(new Guardian(down));
         if (isEmpty(left)) spawnMonster(new Guardian(left));
         if (isEmpty(right)) spawnMonster(new Guardian(right));
-    }
-
-    public void spawnBullet() {
-        Position startPosition = starman.getPosition();
-        bullets.add(new Bullet(startPosition));
     }
 
     public void removeHeart(Heart heart) {
