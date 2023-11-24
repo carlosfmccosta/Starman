@@ -156,26 +156,34 @@ public class Arena {
     }
 
     public void bulletMoveUp() {
-        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getUp()));
         }
+
+        else setBullet(null);
     }
 
     public void bulletMoveDown() {
-        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getDown()));
         }
+
+        else setBullet(null);
     }
 
     public void bulletMoveRight() {
-        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getRight()));
         }
+
+        else setBullet(null);
     }
 
     public void bulletMoveLeft() {
-        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getLeft()));
         }
+
+        else setBullet(null);
     }
 }
