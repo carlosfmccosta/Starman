@@ -2,6 +2,8 @@ package com.aor.starman.model;
 
 import java.util.Objects;
 
+import static java.lang.Math.abs;
+
 public class Position {
     private final int x;
     private final int y;
@@ -47,6 +49,14 @@ public class Position {
 
     public int getY() {
         return y;
+    }
+
+    public int distanceX (Position position) {
+        return abs(x - position.x);
+    }
+
+    public int distanceY (Position position) {
+        return abs(y - position.y);
     }
 
     @Override
