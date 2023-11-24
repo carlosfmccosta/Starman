@@ -5,6 +5,7 @@ import com.aor.starman.model.game.elements.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Arena {
 
@@ -155,4 +156,20 @@ public class Arena {
         Position startPosition = starman.getPosition();
         bullets.add(new Bullet(startPosition));
     }
+
+    public void removeHeart(Heart heart) {
+        Heart heartToRemove = null;
+
+        for (Heart h : hearts) {
+            if (Objects.equals(h, heart)) {
+                heartToRemove = h;
+                break;
+            }
+        }
+
+        if (heartToRemove != null) {
+            hearts.remove(heartToRemove);
+        }
+    }
+
 }
