@@ -1,8 +1,9 @@
 package com.aor.starman.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
+import org.junit.jupiter.api.Test;
 
 public class PositionTest {
     private Position position;
@@ -30,4 +31,43 @@ public class PositionTest {
         assertEquals(x, new Position(x, y).getDown().getX());
         assertEquals(y + 1, new Position(x, y).getDown().getY());
     }
+
+    @Test
+    public void testDistance() {
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(3, 4);
+
+        int expectedDistance = 5;
+        assertEquals(expectedDistance, pos1.distance(pos2));
+    }
+
+    @Test
+    public void testDistanceX() {
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(3, 1);
+
+        int expectedDistanceX = 3;
+        assertEquals(expectedDistanceX, pos1.distanceX(pos2));
+    }
+
+    @Test
+    public void testDistanceY() {
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(1, 5);
+
+        int expectedDistanceY = 5;
+        assertEquals(expectedDistanceY, pos1.distanceY(pos2));
+    }
+
+    @Test
+    public void testEquals() {
+        Position pos1 = new Position(2, 3);
+        Position pos2 = new Position(2, 3);
+        Position pos3 = new Position(5, 7);
+
+        assertTrue(pos1.equals(pos2));
+        assertFalse(pos1.equals(pos3));
+    }
 }
+
+

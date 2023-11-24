@@ -1,12 +1,14 @@
 package com.aor.starman.model;
 
 
+import com.aor.starman.model.game.elements.Element;
 import com.aor.starman.model.game.elements.Monster;
 import com.aor.starman.model.game.elements.Guardian;
 import com.aor.starman.model.game.elements.Hunter;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.constraints.IntRange;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -66,6 +68,25 @@ class MonsterTest {
         assertEquals(1, hunter.getHp());
         assertEquals(2, hunter.getDamage());
     }
+
+    @Property
+    void Equals(@ForAll int x, @ForAll int y, @ForAll int hp, @ForAll int damage) {
+        Monster m1 = new Monster(x, y, hp, damage);
+        Monster m2 = new Monster(x, y, hp, damage);
+        assertTrue(m1.equals(m2));
+    }
+
+    @Test
+    public void testNotEqual() {
+        // Creating two Monster objects with different attributes
+        Monster monster1 = new Monster(1, 1, 10, 100);
+        Monster monster2 = new Monster(2, 2, 5, 80);
+
+        // Asserting that the objects are not equal
+        assertFalse(monster1.equals(monster2));
+    }
+
+
 }
 
 
