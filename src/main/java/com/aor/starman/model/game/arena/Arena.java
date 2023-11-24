@@ -113,6 +113,8 @@ public class Arena {
     }
 
     public void killGuardians() {
+        //Esta função mata todos os guardiões
+        //Isto será usado mais tarde, pois quando uma estrela é apanhada, os seus guardiões morrem
         List<Monster> guardiansToRemove = new ArrayList<>();
         for (Monster monster : monsters) {
             if (monster instanceof Guardian) {
@@ -131,6 +133,7 @@ public class Arena {
     }
 
     public void spawnStar(Star star) {
+        //Quando uma estrela aparece, ela tem 4 guardiões, que aparecem à sua volta
         this.star = star;
         int x = star.getPosition().getX();
         int y = star.getPosition().getY();
@@ -145,6 +148,7 @@ public class Arena {
     }
 
     public void removeHeart(Heart heart) {
+        //Será usado para quando um coração for apanhado
         for (Heart h : hearts) {
             if (Objects.equals(h, heart)) {
                 hearts.remove(h);
@@ -154,6 +158,7 @@ public class Arena {
     }
 
     public void bulletMoveUp() {
+        //Um passo no movimento da bala, se esta for disparada para cima
         if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getUp()));
         }
@@ -162,6 +167,7 @@ public class Arena {
     }
 
     public void bulletMoveDown() {
+        //Um passo no movimento da bala, se esta for disparada para baixo
         if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getDown()));
         }
@@ -170,6 +176,7 @@ public class Arena {
     }
 
     public void bulletMoveRight() {
+        //Um passo no movimento da bala, se esta for disparada para a direita
         if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getRight()));
         }
@@ -178,6 +185,7 @@ public class Arena {
     }
 
     public void bulletMoveLeft() {
+        //Um passo no movimento da bala, se esta for disparada para a esquerda
         if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
             setBullet(new Bullet(bullet.getPosition().getLeft()));
         }
@@ -186,28 +194,23 @@ public class Arena {
     }
 
     public void monsterMove() {
+        //Itera-se pela lista de monstros, para movimentar todos
         Iterator<Monster> iterator = monsters.iterator();
         while (iterator.hasNext()) {
             Monster monster = iterator.next();
+
+            //Hunters seguem sempre o starman. Guardians seguem-no se este se aproximar.
             if (monster instanceof Hunter || (monster instanceof Guardian && monster.getPosition().distance(starman.getPosition()) <= 5)) {
-                if (monster.getPosition().distanceX(starman.getPosition()) > monster.getPosition().distanceY(starman.getPosition()) && isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
-                    if (starman.getPosition().getX() > monster.getPosition().getX()) {
-                        monster.setPosition(monster.getPosition().getRight());
-                    }
-                    else {
-                        monster.setPosition(monster.getPosition().getLeft());
-                    }
-                }
-                else {
-                    if (starman.getPosition().getY() > monster.getPosition().getY()) {
-                        monster.setPosition(monster.getPosition().getDown());
-                    }
-                    else {
-                        monster.setPosition(monster.getPosition().getUp());
-                    }
-                }
+                //Ao seguir, o monstro movimenta-se de modo a diminuir a distância no eixo em que se encontra mais longe do starman, isto é, se a distância horizontal entre eles for maior que a distância vertical, o monstro aproxima-se na horizontal. O mesmo decorre caso contrário. No entanto se este movimento for inválido, o monstro segue na direção do outro eixo (caso haja distância)
+                //O monstro não se pode deslocar para um local com parede ou para um local que já tenha um monstro
+                if (monster.getPosition().distanceX(starman.getPosition()) > monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getX() > monster.getPosition().getX() && isEmpty(monster.getPosition().getRight()) && monsterHere(monster.getPosition().getRight()) == null) monster.setPosition(monster.getPosition().getRight());
+                else if (monster.getPosition().distanceX(starman.getPosition()) > monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getX() < monster.getPosition().getX() && isEmpty(monster.getPosition().getLeft()) && monsterHere(monster.getPosition().getLeft()) == null) monster.setPosition(monster.getPosition().getLeft());
+                else if (monster.getPosition().distanceX(starman.getPosition()) < monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getY() > monster.getPosition().getY() && isEmpty(monster.getPosition().getDown()) && monsterHere(monster.getPosition().getDown()) == null) monster.setPosition(monster.getPosition().getDown());
+                else if (monster.getPosition().distanceX(starman.getPosition()) < monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getY() < monster.getPosition().getY() && isEmpty(monster.getPosition().getUp()) && monsterHere(monster.getPosition().getUp()) == null) monster.setPosition(monster.getPosition().getUp());
             }
 
+            //Guardians, quando starman não está próximo, movimentam-se aleatoriamente perto da estrela
+            //O monstro não se pode deslocar para um local com parede, para um local que já tenha um monstro ou para o local da estrela
             else {
                 int n;
                 Random random = new Random();
