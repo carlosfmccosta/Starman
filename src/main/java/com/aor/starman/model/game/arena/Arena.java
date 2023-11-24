@@ -3,9 +3,7 @@ package com.aor.starman.model.game.arena;
 import com.aor.starman.model.Position;
 import com.aor.starman.model.game.elements.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class Arena {
 
@@ -185,5 +183,66 @@ public class Arena {
         }
 
         else setBullet(null);
+    }
+
+    public void monsterMove() {
+        Iterator<Monster> iterator = monsters.iterator();
+        while (iterator.hasNext()) {
+            Monster monster = iterator.next();
+            if (monster instanceof Hunter || (monster instanceof Guardian && monster.getPosition().distance(starman.getPosition()) <= 5)) {
+                if (monster.getPosition().distanceX(starman.getPosition()) > monster.getPosition().distanceY(starman.getPosition()) && isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+                    if (starman.getPosition().getX() > monster.getPosition().getX()) {
+                        monster.setPosition(monster.getPosition().getRight());
+                    }
+                    else {
+                        monster.setPosition(monster.getPosition().getLeft());
+                    }
+                }
+                else {
+                    if (starman.getPosition().getY() > monster.getPosition().getY()) {
+                        monster.setPosition(monster.getPosition().getDown());
+                    }
+                    else {
+                        monster.setPosition(monster.getPosition().getUp());
+                    }
+                }
+            }
+
+            else {
+                int n;
+                Random random = new Random();
+                boolean isValidMove = false;
+                Position position = null;
+
+                // Loop until a valid move within boundaries is found
+                while (!isValidMove) {
+                    n = random.nextInt(4); // Generates a random number between 0 and 3 (exclusive)
+
+                    // Update newX and newY based on the random movement, staying within bounds
+                    switch (n) {
+                        case 0: // Up
+                            position = monster.getPosition().getUp();
+                            break;
+                        case 1: // Right
+                            position = monster.getPosition().getRight();
+                            break;
+                        case 2: // Down
+                            position = monster.getPosition().getDown();
+                            break;
+                        case 3: // Left
+                            position = monster.getPosition().getLeft();
+                            break;
+                    }
+
+                    // Check if the new position is within the specified boundaries
+                    if (position.distance(star.getPosition()) <= 5 || position != star.getPosition() || isEmpty(position)) {
+                        isValidMove = true;
+                    }
+                }
+
+                monster.setPosition(position);
+
+            }
+        }
     }
 }
