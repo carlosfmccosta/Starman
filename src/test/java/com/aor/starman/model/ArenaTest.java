@@ -62,20 +62,10 @@ public class ArenaTest {
 
 
     @Test
-    public void setAndGetBullets() {
-        Bullet bullet1 = new Bullet(1, 1);
-        Bullet bullet2 = new Bullet(2, 2);
-        Bullet bullet3 = new Bullet(3, 3);
-        Bullet bullet4 = new Bullet(4, 4);
-        Bullet bullet5 = new Bullet(5, 5);
-        List<Bullet> list = new ArrayList<>();
-        list.add(bullet1);
-        list.add(bullet2);
-        list.add(bullet3);
-        list.add(bullet4);
-        list.add(bullet5);
-        arena.setBullets(list);
-        assertEquals(arena.getBullets(), list);
+    public void setAndGetBullet() {
+        Bullet bullet = new Bullet(1, 1);
+        arena.setBullet(bullet);
+        assertEquals(arena.getBullet(), bullet);
     }
 
     @Test

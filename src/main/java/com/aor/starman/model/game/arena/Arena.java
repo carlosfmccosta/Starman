@@ -16,7 +16,7 @@ public class Arena {
 
     private List<Wall> walls;
 
-    private List<Bullet> bullets;
+    private Bullet bullet;
 
     private List<Monster> monsters;
 
@@ -56,12 +56,12 @@ public class Arena {
         this.walls = walls;
     }
 
-    public List<Bullet> getBullets() {
-        return bullets;
+    public Bullet getBullet() {
+        return bullet;
     }
 
-    public void setBullets(List<Bullet> bullets) {
-        this.bullets = bullets;
+    public void setBullet(Bullet bullet) {
+        this.bullet = bullet;
     }
 
     public List<Monster> getMonsters() {
@@ -146,17 +146,36 @@ public class Arena {
         if (isEmpty(right)) spawnMonster(new Guardian(right));
     }
 
-    public void spawnBullet() {
-        Position startPosition = starman.getPosition();
-        bullets.add(new Bullet(startPosition));
-    }
-
     public void removeHeart(Heart heart) {
         for (Heart h : hearts) {
             if (Objects.equals(h, heart)) {
                 hearts.remove(h);
                 break;
             }
+        }
+    }
+
+    public void bulletMoveUp() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getUp()));
+        }
+    }
+
+    public void bulletMoveDown() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getDown()));
+        }
+    }
+
+    public void bulletMoveRight() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getRight()));
+        }
+    }
+
+    public void bulletMoveLeft() {
+        while (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+            setBullet(new Bullet(bullet.getPosition().getLeft()));
         }
     }
 }
