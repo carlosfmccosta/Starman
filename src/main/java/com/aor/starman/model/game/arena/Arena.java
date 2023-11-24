@@ -159,8 +159,12 @@ public class Arena {
 
     public void bulletMoveUp() {
         //Um passo no movimento da bala, se esta for disparada para cima
-        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition())) {
             setBullet(new Bullet(bullet.getPosition().getUp()));
+            if (monsterHere(bullet.getPosition()) != null) {
+                monsterHere(bullet.getPosition()).hit();
+                setBullet(null);
+            }
         }
 
         else setBullet(null);
@@ -168,8 +172,12 @@ public class Arena {
 
     public void bulletMoveDown() {
         //Um passo no movimento da bala, se esta for disparada para baixo
-        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition())) {
             setBullet(new Bullet(bullet.getPosition().getDown()));
+            if (monsterHere(bullet.getPosition()) != null) {
+                monsterHere(bullet.getPosition()).hit();
+                setBullet(null);
+            }
         }
 
         else setBullet(null);
@@ -177,8 +185,12 @@ public class Arena {
 
     public void bulletMoveRight() {
         //Um passo no movimento da bala, se esta for disparada para a direita
-        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition())) {
             setBullet(new Bullet(bullet.getPosition().getRight()));
+            if (monsterHere(bullet.getPosition()) != null) {
+                monsterHere(bullet.getPosition()).hit();
+                setBullet(null);
+            }
         }
 
         else setBullet(null);
@@ -186,8 +198,12 @@ public class Arena {
 
     public void bulletMoveLeft() {
         //Um passo no movimento da bala, se esta for disparada para a esquerda
-        if (isEmpty(bullet.getPosition()) && monsterHere(bullet.getPosition()) == null) {
+        if (isEmpty(bullet.getPosition())) {
             setBullet(new Bullet(bullet.getPosition().getLeft()));
+            if (monsterHere(bullet.getPosition()) != null) {
+                monsterHere(bullet.getPosition()).hit();
+                setBullet(null);
+            }
         }
 
         else setBullet(null);
