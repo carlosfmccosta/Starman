@@ -51,6 +51,10 @@ public class Position {
         return y;
     }
 
+    public int distance (Position position) {
+        return (int) Math.sqrt(Math.pow(position.x - x, 2) + Math.pow(position.y - y, 2));
+    }
+
     public int distanceX (Position position) {
         return abs(x - position.x);
     }
