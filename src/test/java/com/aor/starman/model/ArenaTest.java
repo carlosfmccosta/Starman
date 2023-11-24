@@ -2,6 +2,7 @@ package com.aor.starman.model;
 
 import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.model.game.elements.Bullet;
+import com.aor.starman.model.game.elements.Star;
 import com.aor.starman.model.game.elements.Starman;
 import com.aor.starman.model.game.elements.Wall;
 import net.jqwik.api.ForAll;
@@ -77,6 +78,12 @@ public class ArenaTest {
         assertEquals(arena.getBullets(), list);
     }
 
+    @Test
+    public void setAndGetStar() {
+        Star star = new Star(0,0);
+        arena.setStar(star);
+        assertEquals(arena.getStar(), star);
+    }
 
 
 }
