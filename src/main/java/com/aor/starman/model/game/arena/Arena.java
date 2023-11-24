@@ -152,18 +152,11 @@ public class Arena {
     }
 
     public void removeHeart(Heart heart) {
-        Heart heartToRemove = null;
-
         for (Heart h : hearts) {
             if (Objects.equals(h, heart)) {
-                heartToRemove = h;
+                hearts.remove(h);
                 break;
             }
         }
-
-        if (heartToRemove != null) {
-            hearts.remove(heartToRemove);
-        }
     }
-
 }
