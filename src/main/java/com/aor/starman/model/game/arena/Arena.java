@@ -150,4 +150,9 @@ public class Arena {
         if (isEmpty(left)) spawnMonster(new Guardian(left));
         if (isEmpty(right)) spawnMonster(new Guardian(right));
     }
+
+    public void spawnBullet() {
+        Position startPosition = starman.getPosition();
+        bullets.add(new Bullet(startPosition));
+    }
 }
