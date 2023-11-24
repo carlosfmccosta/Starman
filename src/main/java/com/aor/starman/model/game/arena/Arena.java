@@ -94,13 +94,7 @@ public class Arena {
         }
         return true;
     }
-
-    public boolean isMonster(Position position) {
-        for (Monster monster : monsters) {
-            if (monster.getPosition() == position) return true;
-        }
-        return false;
-    }
+    
 
     public boolean isStar(Position position) {
         return (star.getPosition() == position);
