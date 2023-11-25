@@ -157,7 +157,7 @@ public class Arena {
     public void bulletMoveUp() {
         //Um passo no movimento da bala, se esta for disparada para cima
         if (isEmpty(bullet.getPosition())) {
-            setBullet(new Bullet(bullet.getPosition().getUp()));
+            bullet.setPosition(bullet.getPosition().getUp());
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
                 setBullet(null);
@@ -170,7 +170,7 @@ public class Arena {
     public void bulletMoveDown() {
         //Um passo no movimento da bala, se esta for disparada para baixo
         if (isEmpty(bullet.getPosition())) {
-            setBullet(new Bullet(bullet.getPosition().getDown()));
+            bullet.setPosition(bullet.getPosition().getDown());
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
                 setBullet(null);
@@ -183,7 +183,7 @@ public class Arena {
     public void bulletMoveRight() {
         //Um passo no movimento da bala, se esta for disparada para a direita
         if (isEmpty(bullet.getPosition())) {
-            setBullet(new Bullet(bullet.getPosition().getRight()));
+            bullet.setPosition(bullet.getPosition().getRight());
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
                 setBullet(null);
@@ -196,7 +196,7 @@ public class Arena {
     public void bulletMoveLeft() {
         //Um passo no movimento da bala, se esta for disparada para a esquerda
         if (isEmpty(bullet.getPosition())) {
-            setBullet(new Bullet(bullet.getPosition().getLeft()));
+            bullet.setPosition(bullet.getPosition().getLeft());
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
                 setBullet(null);
@@ -204,6 +204,22 @@ public class Arena {
         }
 
         else setBullet(null);
+    }
+
+    public void StarmanMoveUp() {
+        if (isEmpty(starman.getPosition().getUp())) starman.setPosition(starman.getPosition().getUp());
+    }
+
+    public void StarmanMoveDown() {
+        if (isEmpty(starman.getPosition().getDown())) starman.setPosition(starman.getPosition().getDown());
+    }
+
+    public void StarmanMoveRight() {
+        if (isEmpty(starman.getPosition().getRight())) starman.setPosition(starman.getPosition().getRight());
+    }
+
+    public void StarmanMoveLeft() {
+        if (isEmpty(starman.getPosition().getLeft())) starman.setPosition(starman.getPosition().getLeft());
     }
 
     public void monsterMove() {
