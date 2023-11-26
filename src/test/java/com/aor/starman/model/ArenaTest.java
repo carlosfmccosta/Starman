@@ -6,6 +6,7 @@ import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -476,7 +477,7 @@ public class ArenaTest {
     @Test
     public void monsterMove_HunterFollowsStarman() {
         Starman starman = new Starman(4, 4);
-        Monster hunter = mock(Hunter.class);
+        Hunter hunter = mock(Hunter.class);
         when(hunter.getPosition()).thenReturn(new Position(5, 6));
 
         arena.setStarman(starman);
@@ -485,6 +486,60 @@ public class ArenaTest {
         arena.monsterMove();
 
         verify(hunter).setPosition(new Position(5, 5));
+    }
+
+
+    @Test
+    public void monsterMove_GuardianNearStar_FarFromStarman() {
+        Starman starman = mock(Starman.class);
+        when(starman.getPosition()).thenReturn(new Position(9, 9));
+        Star star = mock(Star.class);
+        when(star.getPosition()).thenReturn(new Position(0, 0));
+
+        Guardian guardian = mock(Guardian.class);
+        when(guardian.getPosition()).thenReturn(new Position(3, 4));
+
+        arena.setStarman(starman);
+        arena.setStar(star);
+        arena.spawnMonster(guardian);
+
+        arena.monsterMove();
+
+        Monster guardianFromArena = arena.getMonsters().get(0);
+
+        Position guardianPosition = guardianFromArena.getPosition();
+
+        assertTrue(guardianPosition.distance(star.getPosition()) <= 5);
+    }
+
+    @Test
+    public void monsterMove_GuardianNearStarman() {
+        Starman starman = new Starman(4, 4);
+        Guardian guardian = mock(Guardian.class);
+        when(guardian.getPosition()).thenReturn(new Position(5, 6));
+
+        arena.setStarman(starman);
+        arena.spawnMonster(guardian);
+
+        arena.monsterMove();
+
+        verify(guardian).setPosition(new Position(5, 5));
+    }
+
+    @Test
+    public void monsterMove_GuardianFarFromStarmanAndStar() {
+        Starman starman = new Starman(10, 10);
+        Star star = new Star(0,0);
+        Guardian guardian = mock(Guardian.class);
+        when(guardian.getPosition()).thenReturn(new Position(5, 6));
+
+        arena.setStarman(starman);
+        arena.setStar(star);
+        arena.spawnMonster(guardian);
+
+        arena.monsterMove();
+
+        verify(guardian).setPosition(new Position(5, 5));
     }
 
 }
