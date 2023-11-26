@@ -15,7 +15,7 @@ public abstract class ArenaBuilder {
         Arena arena = new Arena(getWidth(), getHeight());
 
         arena.setStarman(createStarman());
-        arena.setMonsters(createMonsters());
+        arena.setMonsters(createHunters());
         arena.setWalls(createWalls());
 
         return arena;
