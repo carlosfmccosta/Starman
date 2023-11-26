@@ -8,7 +8,7 @@ public class Menu {
     private int currentEntry = 0;
 
     public Menu() {
-        this.entries = Arrays.asList("Start", "About", "Exit");
+        this.entries = Arrays.asList("Play", "About", "Exit");
     }
 
     public void nextEntry() {
