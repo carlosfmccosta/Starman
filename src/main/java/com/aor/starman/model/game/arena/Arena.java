@@ -243,9 +243,9 @@ public class Arena {
                 else if (monster.getPosition().distanceX(starman.getPosition()) < monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getY() < monster.getPosition().getY() && isEmpty(monster.getPosition().getUp()) && monsterHere(monster.getPosition().getUp()) == null  && isWithinBoundaries(monster.getPosition().getUp())) monster.setPosition(monster.getPosition().getUp());
             }
 
-            //Guardians, quando starman não está próximo, movimentam-se aleatoriamente perto da estrela
+            //Guardians, quando starman não está próximo mas a estrela está, movimentam-se aleatoriamente perto da estrela
             //O monstro não se pode deslocar para um local com parede, para um local que já tenha um monstro ou para o local da estrela
-            else {
+            else if (monster.getPosition().distance(star.getPosition()) <= 5){
                 int n;
                 Random random = new Random();
                 boolean isValidMove = false;
@@ -279,6 +279,15 @@ public class Arena {
 
                 monster.setPosition(position);
 
+            }
+
+
+            //Por fim, Guardians longe de starman e longe da estrela (algo que aconteceria se, por exemplo, tivessem seguido starman para longe da estrela e este tivesse fugido), movem-se de modo a aproximarem-se da estrela, até ao raio no qual se movem aleatoriamente.
+            else {
+                if (monster.getPosition().distanceX(star.getPosition()) >= monster.getPosition().distanceY(star.getPosition()) && star.getPosition().getX() > monster.getPosition().getX() && isEmpty(monster.getPosition().getRight()) && monsterHere(monster.getPosition().getRight()) == null && isWithinBoundaries(monster.getPosition().getRight())) monster.setPosition(monster.getPosition().getRight());
+                else if (monster.getPosition().distanceX(star.getPosition()) >= monster.getPosition().distanceY(star.getPosition()) && star.getPosition().getX() < monster.getPosition().getX() && isEmpty(monster.getPosition().getLeft()) && monsterHere(monster.getPosition().getLeft()) == null  && isWithinBoundaries(monster.getPosition().getLeft())) monster.setPosition(monster.getPosition().getLeft());
+                else if (monster.getPosition().distanceX(star.getPosition()) < monster.getPosition().distanceY(star.getPosition()) && star.getPosition().getY() > monster.getPosition().getY() && isEmpty(monster.getPosition().getDown()) && monsterHere(monster.getPosition().getDown()) == null && isWithinBoundaries(monster.getPosition().getDown())) monster.setPosition(monster.getPosition().getDown());
+                else if (monster.getPosition().distanceX(star.getPosition()) < monster.getPosition().distanceY(star.getPosition()) && star.getPosition().getY() < monster.getPosition().getY() && isEmpty(monster.getPosition().getUp()) && monsterHere(monster.getPosition().getUp()) == null  && isWithinBoundaries(monster.getPosition().getUp())) monster.setPosition(monster.getPosition().getUp());
             }
         }
     }
