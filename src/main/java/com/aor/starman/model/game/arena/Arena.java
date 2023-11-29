@@ -86,6 +86,9 @@ public class Arena {
         this.hearts = hearts;
     }
 
+
+
+
     public boolean isEmpty(Position position) {
         for (Wall wall : walls) {
             if (wall.getPosition().equals(position)) return false;
@@ -95,6 +98,15 @@ public class Arena {
 
     public boolean isWithinBoundaries(Position position) {
         return (0 <= position.getX() && position.getX() <= width && 0 <= position.getY() && position.getY() <= height);
+    }
+
+    public boolean isValidMonsterMove(Position position) {
+        //Monstros não podem pisar:
+        return (isEmpty(position) && //Paredes
+                isWithinBoundaries(position) && //Posições fora da arena
+                monsterHere(position) == null && //Outros monstros
+                !isHeart(position) && //Corações
+                !isStar(position)); //Estrelas
     }
 
     public boolean isStar(Position position) {
@@ -235,7 +247,7 @@ public class Arena {
 
             //Hunters seguem sempre o starman. Guardians seguem-no se este se aproximar.
             if (monster instanceof Hunter || (monster instanceof Guardian && monster.getPosition().distance(starman.getPosition()) <= 5)) {
-                //Ao seguir, o monstro movimenta-se de modo a diminuir a distância no eixo em que se encontra mais longe do starman, isto é, se a distância horizontal entre eles for maior que a distância vertical, o monstro aproxima-se na horizontal. O mesmo decorre caso contrário. No entanto se este movimento for inválido, o monstro segue na direção do outro eixo (caso haja distância)
+                //Ao seguir, o monstro movimenta-se de modo a diminuir a distância no eixo em que se encontra mais longe do starman, isto é, se a distância horizontal entre eles for maior que a distância vertical, o monstro aproxima-se na horizontal. O mesmo decorre caso contrário. No entanto, se este movimento for inválido, o monstro segue na direção do outro eixo (caso haja distância)
                 //O monstro não se pode deslocar para um local com parede ou para um local que já tenha um monstro
                 if (monster.getPosition().distanceX(starman.getPosition()) >= monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getX() > monster.getPosition().getX() && isEmpty(monster.getPosition().getRight()) && monsterHere(monster.getPosition().getRight()) == null && isWithinBoundaries(monster.getPosition().getRight())) monster.setPosition(monster.getPosition().getRight());
                 else if (monster.getPosition().distanceX(starman.getPosition()) >= monster.getPosition().distanceY(starman.getPosition()) && starman.getPosition().getX() < monster.getPosition().getX() && isEmpty(monster.getPosition().getLeft()) && monsterHere(monster.getPosition().getLeft()) == null  && isWithinBoundaries(monster.getPosition().getLeft())) monster.setPosition(monster.getPosition().getLeft());
