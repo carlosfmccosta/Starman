@@ -5,8 +5,8 @@ import java.util.Objects;
 import static java.lang.Math.abs;
 
 public class Position {
-    private final int x;
-    private final int y;
+    private int x;
+    private int y;
 
     public Position(int x, int y) {
         this.x = x;
@@ -27,6 +27,22 @@ public class Position {
 
     public Position getDown() {
         return new Position(x, y + 1);
+    }
+
+    public void moveLeft() {
+        this.x--;
+    }
+
+    public void moveRight() {
+        this.x++;
+    }
+
+    public void moveUp() {
+        this.y--;
+    }
+
+    public void moveDown() {
+        this.y++;
     }
 
     public Position getRandomNeighbour() {
