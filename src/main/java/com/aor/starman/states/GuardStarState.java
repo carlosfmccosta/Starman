@@ -18,11 +18,9 @@ public class GuardStarState implements MonsterState {
         boolean valid = false;
         Position position = null;
 
-        // Loop until a valid move within boundaries is found
         while (!valid) {
-            n = random.nextInt(4); // Generates a random number between 0 and 3 (exclusive)
+            n = random.nextInt(4);
 
-            // Update newX and newY based on the random movement, staying within bounds
             position = switch (n) {
                 case 0 -> // Up
                         monster.getPosition().getUp();
@@ -35,7 +33,6 @@ public class GuardStarState implements MonsterState {
                 default -> position;
             };
 
-            // Check if the new position is within the specified boundaries
             if (position.distance(star.getPosition()) <= 5 && arena.isValidMonsterMove(position)) {
                 valid = true;
             }
