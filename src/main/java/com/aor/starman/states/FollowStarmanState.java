@@ -8,6 +8,7 @@ public class FollowStarmanState implements MonsterState{
 
     @Override
     public void move(Monster monster, Arena arena) {
+        //Ao seguir Starman, os monstros priorizam diminuir a distância no eixo em que se encontram mais distantes.
         Starman starman = arena.getStarman();
 
         int dx = monster.getPosition().distanceX(starman.getPosition());
