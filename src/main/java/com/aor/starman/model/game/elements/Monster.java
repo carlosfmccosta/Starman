@@ -43,6 +43,14 @@ public class Monster extends Element{
         state.move(this, arena);
     }
 
+    public void setState(MonsterState state) {
+        this.state = state;
+    }
+
+    public MonsterState getState() {
+        return state;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
