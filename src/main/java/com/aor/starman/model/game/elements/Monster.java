@@ -55,9 +55,10 @@ public class Monster extends Element{
     }
 
     public void updateState(Arena arena) {
-        if (arena.getStarman().getPosition().distance(this.getPosition()) <= 5) state = new FollowStarmanState();
-        else if (arena.getStar().getPosition().distance(this.getPosition()) <= 5) state = new GuardStarState();
-        else state = new ApproachStarState();
+        if (this instanceof Hunter) state = new FollowStarmanState(); //Hunters seguem Starman sempre
+        else if (arena.getStarman().getPosition().distance(this.getPosition()) <= 5) state = new FollowStarmanState(); //Guardians seguem Starman quando este está próximo
+        else if (arena.getStar().getPosition().distance(this.getPosition()) <= 5) state = new GuardStarState(); //Se não estiverem próximos de Starman, mas sim da estrela, protegem-na
+        else state = new ApproachStarState(); //Se não estiverem próximos da estrela ou de Starman, movem-se de modo a se aproximar da estrela
     }
 
     @Override
