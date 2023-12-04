@@ -4,7 +4,7 @@ import java.util.Objects;
 
 import static java.lang.Math.abs;
 
-public class    Position {
+public class Position {
     private final int x;
     private final int y;
 
