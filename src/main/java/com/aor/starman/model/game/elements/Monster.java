@@ -1,12 +1,15 @@
 package com.aor.starman.model.game.elements;
 
 import com.aor.starman.model.Position;
+import com.aor.starman.model.game.arena.Arena;
+import com.aor.starman.states.MonsterState;
 
 import java.util.Objects;
 
 public class Monster extends Element{
     private int hp;
     private int damage;
+    private MonsterState state;
 
     public Monster(int x, int y, int hp, int damage) {
         super(x, y);
@@ -34,6 +37,10 @@ public class Monster extends Element{
 
     public boolean dead() {
         return (hp <= 0);
+    }
+
+    public void move(Arena arena) {
+        state.move(this, arena);
     }
 
     @Override
