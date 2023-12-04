@@ -1,5 +1,6 @@
 package com.aor.starman.states;
 
+import com.aor.starman.model.Position;
 import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.model.game.elements.Monster;
 import com.aor.starman.model.game.elements.Starman;
@@ -14,20 +15,22 @@ public class FollowStarmanState implements MonsterState{
         int dx = monster.getPosition().distanceX(starman.getPosition());
         int dy = monster.getPosition().distanceY(starman.getPosition());
 
+        Position position = null;
+
         if (dx >= dy) {
             if (starman.getPosition().getX() > monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getRight())) {
-                monster.getPosition().moveRight();
+                monster.setPosition(monster.getPosition().getRight());
             }
             else if (starman.getPosition().getX() < monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getLeft())) {
-                monster.getPosition().moveLeft();
+                monster.setPosition(monster.getPosition().getLeft());
             }
         }
         else {
             if (starman.getPosition().getY() > monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getDown())) {
-                monster.getPosition().moveDown();
+                monster.setPosition(monster.getPosition().getDown());
             }
             else if (starman.getPosition().getY() < monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getUp())) {
-                monster.getPosition().moveUp();
+                monster.setPosition(monster.getPosition().getUp());
             }
         }
     }

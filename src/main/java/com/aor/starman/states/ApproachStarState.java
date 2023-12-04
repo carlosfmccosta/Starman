@@ -13,18 +13,18 @@ public class ApproachStarState implements MonsterState {
 
         int dx = monster.getPosition().distanceX(star.getPosition());
         int dy = monster.getPosition().distanceY(star.getPosition());
-        
+
         if (dx >= dy) {
             if (star.getPosition().getX() > monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getRight())) {
-                monster.getPosition().moveRight();
+                monster.setPosition(monster.getPosition().getRight());
             } else if (star.getPosition().getX() < monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getLeft())) {
-                monster.getPosition().moveLeft();
+                monster.setPosition(monster.getPosition().getLeft());
             }
         } else {
             if (star.getPosition().getY() > monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getDown())) {
-                monster.getPosition().moveDown();
+                monster.setPosition(monster.getPosition().getDown());
             } else if (star.getPosition().getY() < monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getUp())) {
-                monster.getPosition().moveUp();
+                monster.setPosition(monster.getPosition().getUp());
             }
         }
     }

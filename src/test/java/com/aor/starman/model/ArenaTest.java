@@ -475,71 +475,56 @@ public class ArenaTest {
 
 
     @Test
-    public void monsterMove_HunterFollowsStarman() {
-        Starman starman = new Starman(4, 4);
-        Hunter hunter = mock(Hunter.class);
-        when(hunter.getPosition()).thenReturn(new Position(5, 6));
-
+    public void testHunterMove() {
+        Starman starman = new Starman(3, 5);
+        Hunter hunter = new Hunter(7, 4);
+        Star star = new Star(8, 5);
         arena.setStarman(starman);
         arena.spawnMonster(hunter);
-
-        arena.monsterMove();
-
-        verify(hunter).setPosition(new Position(5, 5));
-    }
-
-
-    @Test
-    public void monsterMove_GuardianNearStar_FarFromStarman() {
-        Starman starman = mock(Starman.class);
-        when(starman.getPosition()).thenReturn(new Position(9, 9));
-        Star star = mock(Star.class);
-        when(star.getPosition()).thenReturn(new Position(0, 0));
-
-        Guardian guardian = mock(Guardian.class);
-        when(guardian.getPosition()).thenReturn(new Position(3, 4));
-
-        arena.setStarman(starman);
         arena.setStar(star);
-        arena.spawnMonster(guardian);
-
         arena.monsterMove();
 
-        Monster guardianFromArena = arena.getMonsters().get(0);
-
-        Position guardianPosition = guardianFromArena.getPosition();
-
-        assertTrue(guardianPosition.distance(star.getPosition()) <= 5);
+        assertEquals(new Position(6, 4), hunter.getPosition());
     }
 
-    @Test
-    public void monsterMove_GuardianNearStarman() {
-        Starman starman = new Starman(4, 4);
-        Guardian guardian = mock(Guardian.class);
-        when(guardian.getPosition()).thenReturn(new Position(5, 6));
 
+    @Test
+    public void testGuardianNearStarmanMove() {
+        Starman starman = new Starman(3, 5);
+        Guardian guardian = new Guardian(7, 4);
+        Star star = new Star(7,5);
         arena.setStarman(starman);
         arena.spawnMonster(guardian);
-
-        arena.monsterMove();
-
-        verify(guardian).setPosition(new Position(5, 5));
-    }
-
-    @Test
-    public void monsterMove_GuardianFarFromStarmanAndStar() {
-        Starman starman = new Starman(10, 10);
-        Star star = new Star(0,0);
-        Guardian guardian = mock(Guardian.class);
-        when(guardian.getPosition()).thenReturn(new Position(5, 6));
-
-        arena.setStarman(starman);
         arena.setStar(star);
-        arena.spawnMonster(guardian);
-
         arena.monsterMove();
 
-        verify(guardian).setPosition(new Position(5, 5));
+        assertEquals(new Position(6, 4), guardian.getPosition());
+    }
+
+    @Test
+    public void testGuardianNearStarFarFromStarmanMove() {
+        Starman starman = new Starman(0,0);
+        Star star = new Star(9, 9);
+        Guardian guardian = new Guardian(9, 4);
+        arena.setStarman(starman);
+        arena.spawnStar(star);
+        arena.spawnMonster(guardian);
+        arena.monsterMove();
+
+        assertTrue(guardian.getPosition().distance(star.getPosition()) <= 5);
+    }
+
+    @Test
+    public void testGuardianFarFromBothMove() {
+        Guardian guardian = new Guardian(0, 0);
+        Star star = new Star(0,10);
+        Starman starman = new Starman(10, 0);
+        arena.spawnMonster(guardian);
+        arena.setStar(star);
+        arena.setStarman(starman);
+        arena.monsterMove();
+
+        assertEquals(new Position(0, 1), guardian.getPosition());
     }
 
 }
