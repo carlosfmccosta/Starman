@@ -2,6 +2,9 @@ package com.aor.starman.model.game.elements;
 
 import com.aor.starman.model.Position;
 import com.aor.starman.model.game.arena.Arena;
+import com.aor.starman.states.ApproachStarState;
+import com.aor.starman.states.FollowStarmanState;
+import com.aor.starman.states.GuardStarState;
 import com.aor.starman.states.MonsterState;
 
 import java.util.Objects;
@@ -49,6 +52,12 @@ public class Monster extends Element{
 
     public MonsterState getState() {
         return state;
+    }
+
+    public void updateState(Arena arena) {
+        if (arena.getStarman().getPosition().distance(this.getPosition()) <= 5) state = new FollowStarmanState();
+        else if (arena.getStar().getPosition().distance(this.getPosition()) <= 5) state = new GuardStarState();
+        else state = new ApproachStarState();
     }
 
     @Override
