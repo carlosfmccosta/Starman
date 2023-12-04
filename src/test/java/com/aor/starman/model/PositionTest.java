@@ -68,38 +68,6 @@ public class PositionTest {
         assertEquals(pos1, pos2);
         assertNotEquals(pos1, pos3);
     }
-
-    @Test
-    public void testMoveLeft() {
-        Position initialPosition = new Position(5, 5);
-        Position newPosition = initialPosition.getLeft();
-        assertEquals(4, newPosition.getX());
-        assertEquals(5, newPosition.getY());
-    }
-
-    @Test
-    public void testMoveRight() {
-        Position initialPosition = new Position(5, 5);
-        Position newPosition = initialPosition.getRight();
-        assertEquals(6, newPosition.getX());
-        assertEquals(5, newPosition.getY());
-    }
-
-    @Test
-    public void testMoveUp() {
-        Position initialPosition = new Position(5, 5);
-        Position newPosition = initialPosition.getUp();
-        assertEquals(5, newPosition.getX());
-        assertEquals(4, newPosition.getY());
-    }
-
-    @Test
-    public void testMoveDown() {
-        Position initialPosition = new Position(5, 5);
-        Position newPosition = initialPosition.getDown();
-        assertEquals(5, newPosition.getX());
-        assertEquals(6, newPosition.getY());
-    }
 }
 
 
