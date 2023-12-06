@@ -179,6 +179,7 @@ public class Arena {
         Iterator<Bullet> iterator = bullets.iterator();
         while (iterator.hasNext()) {
             Bullet bullet = iterator.next();
+            bullet.move();
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
                 iterator.remove();
