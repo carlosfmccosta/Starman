@@ -62,10 +62,18 @@ public class ArenaTest {
 
 
     @Test
-    public void setAndGetBullet() {
-        Bullet bullet = new Bullet(1, 1);
-        arena.setBullet(bullet);
-        assertEquals(arena.getBullet(), bullet);
+    public void setAndGetBullets() {
+        Bullet bullet1 = new Bullet(0, 0, 1, 1);
+        Bullet bullet2 = new Bullet (1, 2, 3, 4);
+        Bullet bullet3 = new Bullet(5, 6, 7, 8);
+
+        List<Bullet> bullets = new ArrayList<>();
+        bullets.add(bullet1);
+        bullets.add(bullet2);
+        bullets.add(bullet3);
+
+        arena.setBullets(bullets);
+        assertEquals(arena.getBullets(), bullets);
     }
 
     @Test
@@ -253,6 +261,25 @@ public class ArenaTest {
     }
 
     @Test
+    public void spawnBullet() {
+        // Arrange
+        Bullet bullet1 = new Bullet(0, 0, 0, 1);
+        Bullet bullet2 = new Bullet(9, 9, -1, 0);
+
+        // Act
+        arena.spawnBullet(bullet1);
+        arena.spawnBullet(bullet2);
+
+        // Assert
+        List<Bullet> expectedBullets = new ArrayList<>();
+        expectedBullets.add(bullet1);
+        expectedBullets.add(bullet2);
+
+        assertEquals(expectedBullets, arena.getBullets());
+    }
+
+
+    @Test
     public void spawnHeart() {
         Heart heart = new Heart(4, 4);
         arena.spawnHeart(heart);
@@ -301,91 +328,62 @@ public class ArenaTest {
     }
 
     @Test
-    public void bulletMoveUp_MovesUpIfEmpty() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
+    public void bulletMove_Empty() {
+        Bullet bullet = new Bullet(1, 1, 0, 1);
+        arena.spawnBullet(bullet);
+        arena.bulletsMove();
 
-        arena.bulletMoveUp();
+        Position expected = new Position(1, 2);
+        Position actual = arena.getBullets().get(0).getPosition();
 
-        assertEquals(new Position(5, 4), bullet.getPosition());
+        assertEquals(expected, actual);
     }
 
     @Test
-    public void bulletMoveDown_MovesDownIfEmpty() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
+    public void bulletMove_WallHit() {
+        Wall wall = new Wall(1, 2);
+        List<Wall> walls = new ArrayList<>();
+        walls.add(wall);
+        arena.setWalls(walls);
 
-        arena.bulletMoveDown();
+        Bullet bullet = new Bullet(2, 2, -1, 0);
+        arena.spawnBullet(bullet);
+        arena.bulletsMove();
 
-        assertEquals(new Position(5, 6), bullet.getPosition());
+        assertTrue(arena.getBullets().isEmpty());
     }
 
     @Test
-    public void bulletMoveRight_MovesRightIfEmpty() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
+    public void bulletMove_OutsideBoundaries() {
+        Bullet bullet = new Bullet(0, 0, -1, 0);
+        arena.spawnBullet(bullet);
+        arena.bulletsMove();
 
-        arena.bulletMoveRight();
-
-        assertEquals(new Position(6, 5), bullet.getPosition());
+        assertTrue(arena.getBullets().isEmpty());
     }
 
     @Test
-    public void bulletMoveLeft_MovesLeftIfEmpty() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
+    public void bulletMove_BulletDisappearsWhenHitsMonster() {
+        Monster monster = new Monster(3, 2, 2, 1);
+        arena.spawnMonster(monster);
 
-        arena.bulletMoveLeft();
+        Bullet bullet = new Bullet(2, 2, 1, 0);
+        arena.spawnBullet(bullet);
+        arena.bulletsMove();
 
-        assertEquals(new Position(4, 5), bullet.getPosition());
+        assertTrue(arena.getBullets().isEmpty());
     }
 
     @Test
-    public void bulletMoveUp_HitsMonster() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
-        arena.spawnMonster(new Monster(5, 4, 1, 1));
+    public void bulletMove_BulletDamagesMonster() {
+        Monster monster = new Monster(3, 2, 2, 1);
+        arena.spawnMonster(monster);
 
-        arena.bulletMoveUp();
+        Bullet bullet = new Bullet(2, 2, 1, 0);
+        arena.spawnBullet(bullet);
+        arena.bulletsMove();
 
-        assertNull(arena.getBullet());
-        assertEquals(0, arena.getMonsters().get(0).getHp());
-    }
-
-    @Test
-    public void bulletMoveDown_HitsMonster() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
-        arena.spawnMonster(new Monster(5, 6, 1, 1));
-
-        arena.bulletMoveDown();
-
-        assertNull(arena.getBullet());
-        assertEquals(0, arena.getMonsters().get(0).getHp());
-    }
-
-    @Test
-    public void bulletMoveRight_HitsMonster() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
-        arena.spawnMonster(new Monster(6, 5, 1, 1));
-
-        arena.bulletMoveRight();
-
-        assertNull(arena.getBullet());
-        assertEquals(0, arena.getMonsters().get(0).getHp());
-    }
-
-    @Test
-    public void bulletMoveLeft_HitsMonster() {
-        Bullet bullet = new Bullet(5, 5);
-        arena.setBullet(bullet);
-        arena.spawnMonster(new Monster(4, 5, 1, 1));
-
-        arena.bulletMoveLeft();
-
-        assertNull(arena.getBullet());
-        assertEquals(0, arena.getMonsters().get(0).getHp());
+        assertEquals(1, monster.getHp());
     }
 
     @Test
