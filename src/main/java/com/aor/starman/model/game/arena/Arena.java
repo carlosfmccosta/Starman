@@ -14,7 +14,7 @@ public class Arena {
 
     private List<Wall> walls = new ArrayList<>();
 
-    private List<Bullet> bullets;
+    private List<Bullet> bullets = new ArrayList<>();
 
     private List<Monster> monsters = new ArrayList<>();
 
