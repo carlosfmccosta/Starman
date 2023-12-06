@@ -145,6 +145,10 @@ public class Arena {
         }
     }
 
+    public void spawnBullet(Bullet bullet) {
+        bullets.add(bullet);
+    }
+
 
     public void spawnHeart(Heart heart) {
         hearts.add(heart);
