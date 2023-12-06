@@ -171,56 +171,18 @@ public class Arena {
     }
 
 
-    public void bulletMoveUp() {
-        //Um passo no movimento da bala, se esta for disparada para cima
-        if (isEmpty(bullet.getPosition())) {
-            bullet.setPosition(bullet.getPosition().getUp());
+    public void bulletsMove() {
+        Iterator<Bullet> iterator = bullets.iterator();
+        while (iterator.hasNext()) {
+            Bullet bullet = iterator.next();
             if (monsterHere(bullet.getPosition()) != null) {
                 monsterHere(bullet.getPosition()).hit();
-                setBullet(null);
+                iterator.remove();
+            }
+            else if (!isEmpty(bullet.getPosition())) {
+                iterator.remove();
             }
         }
-
-        else setBullet(null);
-    }
-
-    public void bulletMoveDown() {
-        //Um passo no movimento da bala, se esta for disparada para baixo
-        if (isEmpty(bullet.getPosition())) {
-            bullet.setPosition(bullet.getPosition().getDown());
-            if (monsterHere(bullet.getPosition()) != null) {
-                monsterHere(bullet.getPosition()).hit();
-                setBullet(null);
-            }
-        }
-
-        else setBullet(null);
-    }
-
-    public void bulletMoveRight() {
-        //Um passo no movimento da bala, se esta for disparada para a direita
-        if (isEmpty(bullet.getPosition())) {
-            bullet.setPosition(bullet.getPosition().getRight());
-            if (monsterHere(bullet.getPosition()) != null) {
-                monsterHere(bullet.getPosition()).hit();
-                setBullet(null);
-            }
-        }
-
-        else setBullet(null);
-    }
-
-    public void bulletMoveLeft() {
-        //Um passo no movimento da bala, se esta for disparada para a esquerda
-        if (isEmpty(bullet.getPosition())) {
-            bullet.setPosition(bullet.getPosition().getLeft());
-            if (monsterHere(bullet.getPosition()) != null) {
-                monsterHere(bullet.getPosition()).hit();
-                setBullet(null);
-            }
-        }
-
-        else setBullet(null);
     }
 
     public void StarmanMoveUp() {
