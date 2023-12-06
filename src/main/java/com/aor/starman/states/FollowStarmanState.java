@@ -15,8 +15,6 @@ public class FollowStarmanState implements MonsterState{
         int dx = monster.getPosition().distanceX(starman.getPosition());
         int dy = monster.getPosition().distanceY(starman.getPosition());
 
-        Position position = null;
-
         if (dx >= dy) {
             if (starman.getPosition().getX() > monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getRight())) {
                 monster.setPosition(monster.getPosition().getRight());
