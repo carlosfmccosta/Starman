@@ -14,7 +14,7 @@ public class Arena {
 
     private List<Wall> walls = new ArrayList<>();
 
-    private Bullet bullet;
+    private List<Bullet> bullets;
 
     private List<Monster> monsters = new ArrayList<>();
 
@@ -54,12 +54,12 @@ public class Arena {
         this.walls = walls;
     }
 
-    public Bullet getBullet() {
-        return bullet;
+    public List<Bullet> getBullets() {
+        return bullets;
     }
 
-    public void setBullet(Bullet bullet) {
-        this.bullet = bullet;
+    public void setBullets(List<Bullet> bullets) {
+        this.bullets = bullets;
     }
 
     public List<Monster> getMonsters() {
