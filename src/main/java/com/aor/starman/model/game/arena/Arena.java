@@ -179,7 +179,7 @@ public class Arena {
                 monsterHere(bullet.getPosition()).hit();
                 iterator.remove();
             }
-            else if (!isEmpty(bullet.getPosition())) {
+            else if (!isEmpty(bullet.getPosition()) || !isWithinBoundaries(bullet.getPosition())) {
                 iterator.remove();
             }
         }
