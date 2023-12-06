@@ -9,7 +9,11 @@ public class Bullet extends Element{
         this.dx = dx;
         this.dy = dy;
     }
-    public Bullet(Position position) {super(position);}
+    public Bullet(Position position, int dx, int dy) {
+        super(position);
+        this.dx = dx;
+        this.dy = dy;
+    }
 
     public void move() {
         setPosition(new Position(getPosition().getX() + dx, getPosition().getY() + dy ));
