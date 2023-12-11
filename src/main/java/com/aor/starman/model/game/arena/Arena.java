@@ -127,6 +127,13 @@ public class Arena {
         return null;
     }
 
+    public Heart heartHere(Position position) {
+        for (Heart heart : hearts) {
+            if (heart.getPosition().equals(position)) return heart;
+        }
+        return null;
+    }
+
     public void killGuardians() {
         //Esta função mata todos os guardiões
         //Isto será usado mais tarde, pois quando uma estrela é apanhada, os seus guardiões morrem

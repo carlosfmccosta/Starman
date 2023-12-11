@@ -230,6 +230,47 @@ public class ArenaTest {
         assertNull(foundMonster);
     }
 
+    @Property
+    public void heartHere() {
+        Arena arena = new Arena(10, 10);
+
+        Heart heart1 = new Heart(2, 2);
+        Heart heart2 = new Heart(5, 5);
+        Heart heart3 = new Heart(7, 7);
+
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart1);
+        hearts.add(heart2);
+        hearts.add(heart3);
+
+        arena.setHearts(hearts);
+
+        Heart foundHeart = arena.heartHere(new Position(5, 5));
+        assertNotNull(foundHeart);
+        assertEquals(5, foundHeart.getPosition().getX());
+        assertEquals(5, foundHeart.getPosition().getY());
+    }
+
+    @Property
+    public void noHeartHere() {
+        Arena arena = new Arena(10, 10);
+
+        Heart heart1 = new Heart(2, 2);
+        Heart heart2 = new Heart(5, 5);
+        Heart heart3 = new Heart(7, 7);
+
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart1);
+        hearts.add(heart2);
+        hearts.add(heart3);
+
+        arena.setHearts(hearts);
+
+        Heart foundHeart = arena.heartHere(new Position(4, 4));
+        assertNull(foundHeart);
+    }
+
+
     @Test
     public void killGuardians() {
         List<Monster> monsters = new ArrayList<>();
