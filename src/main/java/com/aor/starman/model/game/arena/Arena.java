@@ -114,6 +114,12 @@ public class Arena {
                 !isStar(position)); //Estrelas
     }
 
+    public boolean isValidStarmanMove(Position position) {
+        //Starman não pode pisar
+        return (isEmpty(position) && //Paredes
+                isWithinBoundaries(position)); //Posições fora da arena
+    }
+
     public boolean isStar(Position position) {
         if (star == null) return false;
         else return (star.getPosition().equals(position));
