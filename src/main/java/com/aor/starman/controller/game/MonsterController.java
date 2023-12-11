@@ -7,6 +7,7 @@ import com.aor.starman.model.game.elements.Bullet;
 import com.aor.starman.model.game.elements.Monster;
 
 import java.io.IOException;
+import java.util.Iterator;
 
 public class MonsterController extends GameController {
     private long lastMovement;
@@ -20,13 +21,26 @@ public class MonsterController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (time - lastMovement > 500) {
-            for (Monster monster : getModel().getMonsters()) {
+            Iterator<Monster> monsterIterator = getModel().getMonsters().iterator();
+            while (monsterIterator.hasNext()) {
+                Monster monster = monsterIterator.next();
                 monster.move(getModel());
-                if (getModel().getStarman().getPosition().equals(monster.getPosition())) getModel().getStarman().hit(monster.getDamage());
-                for (Bullet bullet : getModel().getBullets()) {
-                    if (bullet.getPosition().equals(monster.getPosition())) monster.hit();
+
+                if (getModel().getStarman().getPosition().equals(monster.getPosition())) {
+                    getModel().getStarman().hit(monster.getDamage());
+                }
+
+                Iterator<Bullet> bulletIterator = getModel().getBullets().iterator();
+                while (bulletIterator.hasNext()) {
+                    Bullet bullet = bulletIterator.next();
+                    if (bullet.getPosition().equals(monster.getPosition())) {
+                        monster.hit();
+                        if (monster.dead()) monsterIterator.remove();
+                        bulletIterator.remove();
+                    }
                 }
             }
+
             this.lastMovement = time;
         }
     }
