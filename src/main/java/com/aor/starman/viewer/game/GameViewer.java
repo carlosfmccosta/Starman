@@ -30,7 +30,7 @@ public class GameViewer extends Viewer<Arena> {
         }
 
         gui.drawText(new Position(0, 0), "HP: " + getModel().getStarman().getHP(), "#FFD700");
-        gui.drawText(new Position(getModel().getWidth() - 9, 0), "Score: " + getModel().getScore(), "#FFD700")
+        gui.drawText(new Position(getModel().getWidth() - 9, 0), "Score: " + getModel().getScore(), "#FFD700");
     }
 
     private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementViewer<T> viewer) {
