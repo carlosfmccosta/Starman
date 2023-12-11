@@ -115,9 +115,18 @@ public class Arena {
     }
 
     public boolean isValidStarmanMove(Position position) {
-        //Starman não pode pisar
+        //Starman não pode pisar:
         return (isEmpty(position) && //Paredes
                 isWithinBoundaries(position)); //Posições fora da arena
+    }
+
+    public boolean isValidStarAndHeartSpawn(Position position) {
+        //Estrelas e corações não podem aparecer em:
+        return (isEmpty(position) && //Paredes
+                isWithinBoundaries(position) && //Posições fora da arena
+                monsterHere(position) == null && //Monstros
+                !isHeart(position) && //Corações
+                !isStar(position)); //Estrelas
     }
 
     public boolean isStar(Position position) {
