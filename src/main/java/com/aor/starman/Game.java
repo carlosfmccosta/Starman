@@ -3,6 +3,7 @@ package com.aor.starman;
 import com.aor.starman.gui.LanternaGUI;
 import com.aor.starman.states.MenuState;
 import com.aor.starman.states.State;
+import com.aor.starman.model.menu.Menu;
 
 import java.awt.*;
 import java.io.IOException;

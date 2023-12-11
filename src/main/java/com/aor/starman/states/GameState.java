@@ -1,6 +1,7 @@
 package com.aor.starman.states;
 
 import com.aor.starman.controller.Controller;
+import com.aor.starman.controller.game.ArenaController;
 import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.viewer.Viewer;
 import com.aor.starman.viewer.game.GameViewer;
