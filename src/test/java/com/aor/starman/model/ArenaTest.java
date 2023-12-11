@@ -328,31 +328,6 @@ public class ArenaTest {
     }
 
     @Test
-    public void spawnStar() {
-        Star star = new Star(5, 5);
-        arena.spawnStar(star);
-        assertEquals(star, arena.getStar());
-        long guardianCount = arena.getMonsters().stream().filter(monster -> monster instanceof Guardian).count();
-        assertEquals(4, guardianCount);
-
-        assertTrue(arena.getMonsters().stream().anyMatch(guardian ->
-                guardian.getPosition().equals(new Position(5, 4)) // Up
-        ));
-
-        assertTrue(arena.getMonsters().stream().anyMatch(guardian ->
-                guardian.getPosition().equals(new Position(5, 6)) // Down
-        ));
-
-        assertTrue(arena.getMonsters().stream().anyMatch(guardian ->
-                guardian.getPosition().equals(new Position(4, 5)) // Left
-        ));
-
-        assertTrue(arena.getMonsters().stream().anyMatch(guardian ->
-                guardian.getPosition().equals(new Position(6, 5)) // Right
-        ));
-    }
-
-    @Test
     public void removeHeart() {
         Heart heart1 = new Heart(2, 2);
         Heart heart2 = new Heart(3, 3);
@@ -427,91 +402,6 @@ public class ArenaTest {
         assertEquals(1, monster.getHp());
     }
 
-    @Test
-    public void starmanMoveUp_EmptyPosition() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-
-        arena.StarmanMoveUp();
-
-        assertEquals(new Position(5, 4), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveDown_EmptyPosition() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-
-        arena.StarmanMoveDown();
-
-        assertEquals(new Position(5, 6), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveRight_EmptyPosition() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-
-        arena.StarmanMoveRight();
-
-        assertEquals(new Position(6, 5), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveLeft_EmptyPosition() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-
-        arena.StarmanMoveLeft();
-
-        assertEquals(new Position(4, 5), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveUp_BlockedByWall() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-        arena.setWalls(Arrays.asList(new Wall(5, 4))); // Wall above the starman
-
-        arena.StarmanMoveUp();
-
-        assertEquals(new Position(5, 5), starman.getPosition());
-    }
-
-
-    @Test
-    public void starmanMoveDown_BlockedByWall() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-        arena.setWalls(Arrays.asList(new Wall(5, 6))); // Wall below the starman
-
-        arena.StarmanMoveDown();
-
-        assertEquals(new Position(5, 5), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveRight_BlockedByWall() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-        arena.setWalls(Arrays.asList(new Wall(6, 5))); // Wall right of the starman
-
-        arena.StarmanMoveRight();
-
-        assertEquals(new Position(5, 5), starman.getPosition());
-    }
-
-    @Test
-    public void starmanMoveLeft_BlockedByWall() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-        arena.setWalls(Arrays.asList(new Wall(4, 5))); // Wall left of the starman
-
-        arena.StarmanMoveLeft();
-
-        assertEquals(new Position(5, 5), starman.getPosition());
-    }
-
 
     @Test
     public void testHunterMove() {
@@ -546,7 +436,7 @@ public class ArenaTest {
         Star star = new Star(9, 9);
         Guardian guardian = new Guardian(9, 4);
         arena.setStarman(starman);
-        arena.spawnStar(star);
+        arena.setStar(star);
         arena.spawnMonster(guardian);
         arena.monsterMove();
 
