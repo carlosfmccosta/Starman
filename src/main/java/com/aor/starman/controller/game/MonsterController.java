@@ -19,8 +19,11 @@ public class MonsterController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (time - lastMovement > 500) {
-            for (Monster monster : getModel().getMonsters())
+            for (Monster monster : getModel().getMonsters()) {
                 monster.move(getModel());
+                getModel().collideBulletsMonsters();
+                getModel().collideStarmanMonster();
+            }
             this.lastMovement = time;
         }
     }
