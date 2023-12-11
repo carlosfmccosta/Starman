@@ -193,15 +193,6 @@ public class Arena {
         hearts.add(heart);
     }
 
-    public void spawnStar(Star star) {
-        //Quando uma estrela aparece, ela tem 4 guardiões, que aparecem à sua volta
-        this.star = star;
-        spawnMonster(new Guardian(star.getPosition().getUp()));
-        spawnMonster(new Guardian(star.getPosition().getDown()));
-        spawnMonster(new Guardian(star.getPosition().getLeft()));
-        spawnMonster(new Guardian(star.getPosition().getRight()));
-    }
-
     public void removeHeart(Heart heart) {
         Iterator<Heart> iterator = hearts.iterator();
         while (iterator.hasNext()) {
