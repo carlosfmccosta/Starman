@@ -208,22 +208,6 @@ public class Arena {
         for (Bullet bullet : bullets) bullet.move();
     }
 
-    public void StarmanMoveUp() {
-        if (isEmpty(starman.getPosition().getUp())) starman.setPosition(starman.getPosition().getUp());
-    }
-
-    public void StarmanMoveDown() {
-        if (isEmpty(starman.getPosition().getDown())) starman.setPosition(starman.getPosition().getDown());
-    }
-
-    public void StarmanMoveRight() {
-        if (isEmpty(starman.getPosition().getRight())) starman.setPosition(starman.getPosition().getRight());
-    }
-
-    public void StarmanMoveLeft() {
-        if (isEmpty(starman.getPosition().getLeft())) starman.setPosition(starman.getPosition().getLeft());
-    }
-
     public void monsterMove() {
         for (Monster monster : monsters) {
             monster.updateState(this);
