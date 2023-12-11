@@ -2,6 +2,7 @@ package com.aor.starman.controller.game;
 
 import com.aor.starman.Game;
 import com.aor.starman.gui.GUI;
+import com.aor.starman.model.Position;
 import com.aor.starman.model.game.arena.Arena;
 
 public class StarmanController extends GameController {
@@ -10,19 +11,29 @@ public class StarmanController extends GameController {
     }
 
     public void moveStarmanLeft() {
-        getModel().StarmanMoveLeft();
+        moveStarman(getModel().getStarman().getPosition().getLeft());
     }
 
     public void moveStarmanRight() {
-        getModel().StarmanMoveRight();
+        moveStarman(getModel().getStarman().getPosition().getRight());
     }
 
     public void moveStarmanUp() {
-        getModel().StarmanMoveUp();
+        moveStarman(getModel().getStarman().getPosition().getUp());
     }
 
     public void moveStarmanDown() {
-        getModel().StarmanMoveDown();
+        moveStarman(getModel().getStarman().getPosition().getDown());
+    }
+
+
+    private void moveStarman(Position position) {
+        if (getModel().isValidStarmanMove(position)) {
+            getModel().getStarman().setPosition(position);
+            getModel().collideStarmanHeart();
+            getModel().collideStarmanMonster();
+            getModel().collideStarmanStar();
+        }
     }
 
 
