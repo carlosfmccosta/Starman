@@ -3,6 +3,7 @@ package com.aor.starman.controller.game;
 import com.aor.starman.Game;
 import com.aor.starman.gui.GUI;
 import com.aor.starman.model.game.arena.Arena;
+import com.aor.starman.model.game.elements.Bullet;
 import com.aor.starman.model.game.elements.Monster;
 
 import java.io.IOException;
@@ -21,8 +22,10 @@ public class MonsterController extends GameController {
         if (time - lastMovement > 500) {
             for (Monster monster : getModel().getMonsters()) {
                 monster.move(getModel());
-                getModel().collideBulletsMonsters();
-                getModel().collideStarmanMonster();
+                if (getModel().getStarman().getPosition().equals(monster.getPosition())) getModel().getStarman().hit(monster.getDamage());
+                for (Bullet bullet : getModel().getBullets()) {
+                    if (bullet.getPosition().equals(monster.getPosition())) monster.hit();
+                }
             }
             this.lastMovement = time;
         }
