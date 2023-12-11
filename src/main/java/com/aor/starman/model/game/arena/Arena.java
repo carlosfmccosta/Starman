@@ -110,7 +110,8 @@ public class Arena {
     }
 
     public boolean isStar(Position position) {
-        return (star.getPosition().equals(position));
+        if (star == null) return false;
+        else return (star.getPosition().equals(position));
     }
 
     public boolean isHeart(Position position) {
@@ -147,7 +148,7 @@ public class Arena {
     }
 
     public void spawnMonster(Monster monster) {
-        if (isEmpty(monster.getPosition()) && isWithinBoundaries(monster.getPosition()) && monsterHere(monster.getPosition()) == null) {
+        if (isValidMonsterMove(monster.getPosition())) {
             monsters.add(monster);
         }
     }
