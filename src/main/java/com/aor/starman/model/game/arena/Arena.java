@@ -125,6 +125,7 @@ public class Arena {
         return (isEmpty(position) && //Paredes
                 isWithinBoundaries(position) && //Posições fora da arena
                 monsterHere(position) == null && //Monstros
+                !starman.getPosition().equals(position) && //Starman
                 !isHeart(position) && //Corações
                 !isStar(position)); //Estrelas
     }
