@@ -61,7 +61,7 @@ class LanternaGUITest {
         gui.drawStar(new Position(5, 5));
 
         Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(255, 215, 0));
-        Mockito.verify(tg, Mockito.times(1)).putString(5, 6, "X");
+        Mockito.verify(tg, Mockito.times(1)).putString(5, 6, "*");
     }
 
     @Test

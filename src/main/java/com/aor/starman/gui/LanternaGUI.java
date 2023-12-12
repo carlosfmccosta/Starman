@@ -108,7 +108,7 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawStar(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'X', "#FFD700");
+        drawCharacter(position.getX(), position.getY(), '*', "#FFD700");
     }
 
     @Override
