@@ -5,6 +5,8 @@ import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.model.game.elements.Monster;
 import com.aor.starman.model.game.elements.Star;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class GuardStarState implements MonsterState {
@@ -13,13 +15,13 @@ public class GuardStarState implements MonsterState {
     public void move(Monster monster, Arena arena) {
         Star star = arena.getStar();
 
-        int n;
+        List<Position> invalidMoves = new ArrayList<>();
+        boolean moved = false;
         Random random = new Random();
-        boolean valid = false;
         Position position = null;
 
-        while (!valid) {
-            n = random.nextInt(4);
+        while (invalidMoves.size() < 4 && !moved) {
+            int n = random.nextInt(4);
 
             position = switch (n) {
                 case 0 -> // Up
@@ -34,11 +36,10 @@ public class GuardStarState implements MonsterState {
             };
 
             if (position.distance(star.getPosition()) <= 3 && arena.isValidMonsterMove(position)) {
-                valid = true;
+                monster.setPosition(position);
+                moved = true;
             }
+            else invalidMoves.add(position);
         }
-
-        monster.setPosition(position);
-
     }
 }
