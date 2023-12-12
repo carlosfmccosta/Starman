@@ -33,7 +33,7 @@ public class GuardStarState implements MonsterState {
                 default -> position;
             };
 
-            if (position.distance(star.getPosition()) <= 5 && arena.isValidMonsterMove(position)) {
+            if (position.distance(star.getPosition()) <= 3 && arena.isValidMonsterMove(position)) {
                 valid = true;
             }
         }
