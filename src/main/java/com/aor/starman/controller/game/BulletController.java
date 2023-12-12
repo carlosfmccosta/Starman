@@ -21,6 +21,7 @@ public class BulletController extends GameController{
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        shoot(action);
         if (time - lastMovement > 250) {
             Iterator<Bullet> bulletIterator = getModel().getBullets().iterator();
             while (bulletIterator.hasNext()) {
@@ -46,5 +47,14 @@ public class BulletController extends GameController{
 
             this.lastMovement = time;
         }
+    }
+
+
+
+    public void shoot(GUI.ACTION action) {
+        if (action == GUI.ACTION.W) getModel().spawnBullet(new Bullet(getModel().getStarman().getPosition(), 0, -1));
+        if (action == GUI.ACTION.D) getModel().spawnBullet(new Bullet(getModel().getStarman().getPosition(), 1, 0));
+        if (action == GUI.ACTION.S) getModel().spawnBullet(new Bullet(getModel().getStarman().getPosition(), 0, 1));
+        if (action == GUI.ACTION.A) getModel().spawnBullet(new Bullet(getModel().getStarman().getPosition(), -1, 0));
     }
 }

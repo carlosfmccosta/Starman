@@ -31,10 +31,10 @@ public class ArenaController extends GameController{
         if (action == GUI.ACTION.QUIT || getModel().getStarman().getHP() == 0)
             game.setState(new MenuState(new Menu()));
         else {
-            starmanController.step(game, action, time);
-            monsterController.step(game, action, time);
-            bulletController.step(game, action, time);
             starController.step(game, action, time);
+            starmanController.step(game, action, time);
+            bulletController.step(game, action, time);
+            monsterController.step(game, action, time);
             heartController.step(game, action, time);
         }
     }
