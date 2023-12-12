@@ -40,8 +40,10 @@ public class BulletController extends GameController{
                 }
 
                 for (Wall wall : getModel().getWalls()) {
-                    if (wall.getPosition().equals(bullet.getPosition())) bulletIterator.remove();
-                    break;
+                    if (wall.getPosition().equals(bullet.getPosition())){
+                        bulletIterator.remove();
+                        break;
+                    }
                 }
             }
 

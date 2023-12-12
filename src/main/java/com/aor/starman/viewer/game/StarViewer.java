@@ -6,6 +6,6 @@ import com.aor.starman.model.game.elements.Star;
 public class StarViewer implements ElementViewer<Star> {
     @Override
     public void draw(Star star, GUI gui) {
-        gui.drawStar(star.getPosition());
+        if (star != null) gui.drawStar(star.getPosition());
     }
 }
