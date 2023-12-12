@@ -110,7 +110,6 @@ public class Arena {
         return (isEmpty(position) && //Paredes
                 isWithinBoundaries(position) && //Posições fora da arena
                 monsterHere(position) == null && //Outros monstros
-                !isHeart(position) && //Corações
                 !isStar(position)); //Estrelas
     }
 
