@@ -43,6 +43,7 @@ public class Monster extends Element{
     }
 
     public void move(Arena arena) {
+        updateState(arena);
         state.move(this, arena);
     }
 
