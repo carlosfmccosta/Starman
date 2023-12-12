@@ -148,13 +148,6 @@ public class Arena {
         return null;
     }
 
-    public Heart heartHere(Position position) {
-        for (Heart heart : hearts) {
-            if (heart.getPosition().equals(position)) return heart;
-        }
-        return null;
-    }
-
     public void killGuardians() {
         //Esta função mata todos os guardiões
         //Isto será usado mais tarde, pois quando uma estrela é apanhada, os seus guardiões morrem
@@ -165,16 +158,6 @@ public class Arena {
             }
         }
         monsters.removeAll(guardiansToRemove);
-    }
-
-    public void removeDeadMonsters() {
-        Iterator<Monster> iterator = monsters.iterator();
-        while (iterator.hasNext()) {
-            Monster monster = iterator.next();
-            if (monster.dead()) {
-                iterator.remove();
-            }
-        }
     }
 
     public void spawnMonster(Monster monster) {
@@ -191,31 +174,6 @@ public class Arena {
     public void spawnHeart(Heart heart) {
         hearts.add(heart);
     }
-
-    public void removeHeart(Heart heart) {
-        Iterator<Heart> iterator = hearts.iterator();
-        while (iterator.hasNext()) {
-            Heart h = iterator.next();
-            if (Objects.equals(h, heart)) {
-                iterator.remove();
-                break; // Exit loop after removing the heart
-            }
-        }
-    }
-
-
-    public void bulletsMove() {
-        for (Bullet bullet : bullets) bullet.move();
-    }
-
-    public void monsterMove() {
-        for (Monster monster : monsters) {
-            monster.updateState(this);
-            monster.move(this);
-        }
-    }
-
-
 
     public void point() {
         score++;
@@ -242,36 +200,6 @@ public class Arena {
             if (heart.getPosition().equals(starman.getPosition())) {
                 iterator.remove();
                 starman.hpUp();
-            }
-        }
-    }
-
-    public void collideBulletsMonsters() {
-        Iterator<Bullet> bulletIterator = bullets.iterator();
-        while (bulletIterator.hasNext()) {
-            Bullet bullet = bulletIterator.next();
-            Iterator<Monster> monsterIterator = monsters.iterator();
-            while (monsterIterator.hasNext()) {
-                Monster monster = monsterIterator.next();
-                if (bullet.getPosition().equals(monster.getPosition())) {
-                    monster.hit();
-                    if (monster.dead()) monsterIterator.remove();
-                    bulletIterator.remove();
-                    break;
-                }
-            }
-        }
-    }
-
-    public void collideBulletsWalls() {
-        Iterator<Bullet> bulletIterator = bullets.iterator();
-        while (bulletIterator.hasNext()) {
-            Bullet bullet = bulletIterator.next();
-            for (Wall wall : walls) {
-                if (bullet.getPosition() == wall.getPosition()) {
-                    bulletIterator.remove();
-                    break;
-                }
             }
         }
     }
