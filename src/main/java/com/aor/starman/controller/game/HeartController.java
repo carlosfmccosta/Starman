@@ -20,7 +20,7 @@ public class HeartController extends GameController{
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (time - lastSpawn > 7500) {
+        if (time - lastSpawn > 10000) {
             Position position = randomHeartPosition();
             getModel().spawnHeart(new Heart(position));
 
