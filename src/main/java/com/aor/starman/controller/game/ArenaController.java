@@ -28,7 +28,7 @@ public class ArenaController extends GameController{
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (action == GUI.ACTION.QUIT || getModel().getStarman().getHP() == 0)
+        if (action == GUI.ACTION.QUIT || getModel().getStarman().dead())
             game.setState(new MenuState(new Menu()));
         else {
             starController.step(game, action, time);

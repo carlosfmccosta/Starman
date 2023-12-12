@@ -9,7 +9,9 @@ import com.aor.starman.model.game.elements.Hunter;
 import com.aor.starman.model.game.elements.Monster;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Random;
 
 public class MonsterController extends GameController {
@@ -31,6 +33,7 @@ public class MonsterController extends GameController {
         }
         if (time - lastMovement > 500) {
             Iterator<Monster> monsterIterator = getModel().getMonsters().iterator();
+            List<Monster> monstersToRemove = new ArrayList<>();
             while (monsterIterator.hasNext()) {
                 Monster monster = monsterIterator.next();
                 monster.move(getModel());
@@ -42,14 +45,14 @@ public class MonsterController extends GameController {
                 Iterator<Bullet> bulletIterator = getModel().getBullets().iterator();
                 while (bulletIterator.hasNext()) {
                     Bullet bullet = bulletIterator.next();
-                    if (bullet.getPosition().equals(monster.getPosition())) {
+                    if (!monstersToRemove.contains(monster) && bullet.getPosition().equals(monster.getPosition())) {
                         monster.hit();
-                        if (monster.dead()) monsterIterator.remove();
+                        if (monster.dead()) monstersToRemove.add(monster);
                         bulletIterator.remove();
                     }
                 }
             }
-
+            getModel().getMonsters().removeAll(monstersToRemove);
             this.lastMovement = time;
         }
     }
