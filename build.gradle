@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.6.0'
 }
 
 group = 'org.example'
@@ -12,6 +13,10 @@ repositories {
 
 application {
     mainClass.set('com.aor.starman.Game')
+}
+
+pitest {
+    junit5PluginVersion = '0.12'
 }
 
 dependencies {

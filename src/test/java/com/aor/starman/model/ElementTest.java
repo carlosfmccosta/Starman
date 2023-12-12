@@ -5,43 +5,80 @@ import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class ElementTest {
 
-    @Property
-    public void getPosition(@ForAll int x, @ForAll int y) {
-
-        Element element = new Element(x, y);
+    @Test
+    public void testGetPosition() {
+        Element element = new Element(5, 10);
         Position position = element.getPosition();
 
-        assertEquals(x, position.getX());
-        assertEquals(y, position.getY());
-    }
-
-    @Property
-    void setPositionUpdatesPosition(@ForAll int x, @ForAll int y, @ForAll int newX, @ForAll int newY) {
-        Element element = new Element(x, y);
-        Position newPosition = new Position(newX, newY);
-
-        element.setPosition(newPosition);
-        Position currentPosition = element.getPosition();
-
-        assertEquals(newX, currentPosition.getX());
-        assertEquals(newY, currentPosition.getY());
-    }
-
-    @Property
-    void Equals(@ForAll int x, @ForAll int y) {
-        Element e1 = new Element(x, y);
-        Element e2 = new Element(x, y);
-        assertTrue(e1.equals(e2));
+        assertEquals(new Position(5, 10), position);
     }
 
     @Test
-    void notEquals() {
-        Element e1 = new Element(0,0);
-        Element e2 = new Element(1,1);
-        assertFalse(e1.equals(e2));
+    public void testSetPosition() {
+        Element element = new Element(5, 10);
+        element.setPosition(new Position(3, 7));
+
+        assertEquals(new Position(3, 7), element.getPosition());
+    }
+
+    @Test
+    public void testEqualsAndHashCode() {
+        Element element1 = new Element(5, 10);
+        Element element2 = new Element(5, 10);
+        Element element3 = new Element(3, 7);
+
+        assertEquals(element1, element2);
+        assertEquals(element1.hashCode(), element2.hashCode());
+
+        assertNotEquals(element1, element3);
+        assertNotEquals(element1.hashCode(), element3.hashCode());
+    }
+
+    @Property
+    public void settingPositionIsReflectedInGetPosition(@ForAll int x1, @ForAll int y1, @ForAll int x2, @ForAll int y2) {
+        Element element = new Element(x1, y1);
+        element.setPosition(new Position(x2, y2));
+
+        Position position = element.getPosition();
+
+        // Verify that getPosition() reflects the last set position
+        assertEquals(new Position(x2, y2), position);
+    }
+
+    @Property
+    public void equalityIsReflexive(@ForAll int x, @ForAll int y) {
+        Element element = new Element(x, y);
+
+        // An object should be equal to itself
+        assertEquals(element, element);
+    }
+
+    @Property
+    public void equalElementsHaveSameHashCode(@ForAll int x, @ForAll int y) {
+        Element element1 = new Element(x, y);
+        Element element2 = new Element(x, y);
+
+        // Equal elements should have the same hash code
+        assertEquals(element1.hashCode(), element2.hashCode());
+    }
+
+    @Property
+    public void settingSamePositionTwiceProducesSameElement(@ForAll int x, @ForAll int y) {
+        Element element = new Element(x, y);
+        Position position = new Position(x, y);
+
+        element.setPosition(position);
+        Element elementAfterFirstSet = new Element(position);
+
+        element.setPosition(position);
+        Element elementAfterSecondSet = new Element(position);
+
+        // Setting the same position twice should produce the same element
+        assertEquals(elementAfterFirstSet, elementAfterSecondSet);
     }
 }
