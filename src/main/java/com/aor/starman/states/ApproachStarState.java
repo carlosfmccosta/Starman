@@ -8,25 +8,65 @@ public class ApproachStarState implements MonsterState {
 
     @Override
     public void move(Monster monster, Arena arena) {
-        //Ao se aproximarem da estrela, os monstros priorizam diminuur a distância no eixo em que se encontram mais distantes.
+        // Prioritize decreasing distance to the star along the X or Y axis where the distance is greater
         Star star = arena.getStar();
-
         int dx = monster.getPosition().distanceX(star.getPosition());
         int dy = monster.getPosition().distanceY(star.getPosition());
 
+        boolean moved = false;
+
         if (dx >= dy) {
-            if (star.getPosition().getX() > monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getRight())) {
-                monster.setPosition(monster.getPosition().getRight());
-            } else if (star.getPosition().getX() < monster.getPosition().getX() && arena.isValidMonsterMove(monster.getPosition().getLeft())) {
-                monster.setPosition(monster.getPosition().getLeft());
+            // Prioritize movement along the horizontal axis
+            if (star.getPosition().getX() > monster.getPosition().getX()) {
+                if (arena.isValidMonsterMove(monster.getPosition().getRight())) {
+                    monster.setPosition(monster.getPosition().getRight());
+                    moved = true;
+                }
+            } else if (star.getPosition().getX() < monster.getPosition().getX()) {
+                if (arena.isValidMonsterMove(monster.getPosition().getLeft())) {
+                    monster.setPosition(monster.getPosition().getLeft());
+                    moved = true;
+                }
+            }
+
+            // If unable to move horizontally, attempt movement along the vertical axis
+            if (!moved) {
+                if (star.getPosition().getY() > monster.getPosition().getY()) {
+                    if (arena.isValidMonsterMove(monster.getPosition().getDown())) {
+                        monster.setPosition(monster.getPosition().getDown());
+                    }
+                } else if (star.getPosition().getY() < monster.getPosition().getY()) {
+                    if (arena.isValidMonsterMove(monster.getPosition().getUp())) {
+                        monster.setPosition(monster.getPosition().getUp());
+                    }
+                }
             }
         } else {
-            if (star.getPosition().getY() > monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getDown())) {
-                monster.setPosition(monster.getPosition().getDown());
-            } else if (star.getPosition().getY() < monster.getPosition().getY() && arena.isValidMonsterMove(monster.getPosition().getUp())) {
-                monster.setPosition(monster.getPosition().getUp());
+            // Prioritize movement along the vertical axis
+            if (star.getPosition().getY() > monster.getPosition().getY()) {
+                if (arena.isValidMonsterMove(monster.getPosition().getDown())) {
+                    monster.setPosition(monster.getPosition().getDown());
+                    moved = true;
+                }
+            } else if (star.getPosition().getY() < monster.getPosition().getY()) {
+                if (arena.isValidMonsterMove(monster.getPosition().getUp())) {
+                    monster.setPosition(monster.getPosition().getUp());
+                    moved = true;
+                }
+            }
+
+            // If unable to move vertically, attempt movement along the horizontal axis
+            if (!moved) {
+                if (star.getPosition().getX() > monster.getPosition().getX()) {
+                    if (arena.isValidMonsterMove(monster.getPosition().getRight())) {
+                        monster.setPosition(monster.getPosition().getRight());
+                    }
+                } else if (star.getPosition().getX() < monster.getPosition().getX()) {
+                    if (arena.isValidMonsterMove(monster.getPosition().getLeft())) {
+                        monster.setPosition(monster.getPosition().getLeft());
+                    }
+                }
             }
         }
     }
 }
-
