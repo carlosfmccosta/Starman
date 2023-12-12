@@ -26,7 +26,7 @@ public class MonsterController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (time - lastSpawn > 7500){
+        if (time - lastSpawn > 5000){
             Position position = randomHunterPosition();
             getModel().spawnMonster(new Hunter(position));
             lastSpawn = time;
