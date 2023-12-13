@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class BulletTest {
+    //atualizado
     @Property
     public void move(@ForAll int x, @ForAll int y, @ForAll int dx, @ForAll int dy) {
         Bullet bullet = new Bullet(x, y, dx, dy);

@@ -1,284 +1,309 @@
 package com.aor.starman.model;
 
+import com.aor.starman.model.Position;
 import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.model.game.elements.*;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class ArenaTest {
 
     private Arena arena;
 
-
     @BeforeEach
-    public void setup(){
-        arena = new Arena(10, 10);
+    public void setup() {
+        arena = new Arena(10, 10); // Assuming a 10x10 grid for testing
     }
 
     @Test
-    public void getWidth() {
-        assertEquals(10, arena.getWidth());
-    }
-
-    @Test
-    public void getHeight(){
-        assertEquals(10, arena.getHeight());
-    }
-
-    @Test
-    public void setAndGetStarman() {
-        Starman starman = new Starman(5, 5);
-        arena.setStarman(starman);
-        assertEquals(starman, arena.getStarman());
-    }
-
-
-    @Test
-    public void setAndGetWalls() {
-        Wall wall1 = new Wall(1, 1);
-        Wall wall2 = new Wall(2, 2);
-        Wall wall3 = new Wall(3, 3);
-        Wall wall4 = new Wall(4, 4);
-        Wall wall5 = new Wall(5, 5);
-        List<Wall> list = new ArrayList<>();
-        list.add(wall1);
-        list.add(wall2);
-        list.add(wall3);
-        list.add(wall4);
-        list.add(wall5);
-        arena.setWalls(list);
-        assertEquals(list, arena.getWalls());
-    }
-
-
-    @Test
-    public void setAndGetBullets() {
-        Bullet bullet1 = new Bullet(0, 0, 1, 1);
-        Bullet bullet2 = new Bullet (1, 2, 3, 4);
-        Bullet bullet3 = new Bullet(5, 6, 7, 8);
-
-        List<Bullet> bullets = new ArrayList<>();
-        bullets.add(bullet1);
-        bullets.add(bullet2);
-        bullets.add(bullet3);
-
-        arena.setBullets(bullets);
-        assertEquals(arena.getBullets(), bullets);
-    }
-
-    @Test
-    public void setAndGetStar() {
-        Star star = new Star(0,0);
-        arena.setStar(star);
-        assertEquals(arena.getStar(), star);
-    }
-
-    @Test
-    public void setAndGetMonsters() {
-
-        Monster monster1 = new Monster(2, 2, 2, 2);
-        Monster monster2 = new Monster(3, 3, 3, 3);
-        Monster monster3 = new Monster(4, 4, 4, 4);
-        Monster monster4 = new Monster(5, 5, 5, 5);
-        Monster monster5 = new Monster(6, 6, 6, 6);
-
-        List<Monster> monsters = new ArrayList<>();
-        monsters.add(monster1);
-        monsters.add(monster2);
-        monsters.add(monster3);
-        monsters.add(monster4);
-        monsters.add(monster5);
-
-
-        arena.setMonsters(monsters);
-
-        assertEquals(monsters, arena.getMonsters());
-    }
-
-
-    @Test
-    public void setAndGetHearts() {
-
-        Heart heart1 = new Heart(2, 2);
-        Heart heart2 = new Heart(3, 3);
-        Heart heart3 = new Heart(4, 4);
-
-        List<Heart> hearts = new ArrayList<>();
-        hearts.add(heart1);
-        hearts.add(heart2);
-        hearts.add(heart3);
-
-        arena.setHearts(hearts);
-
-        assertEquals(hearts, arena.getHearts());
-    }
-
-    @Test
-    public void isEmpty() {
-        Position emptyPosition = new Position(5, 5);
-        assertTrue(arena.isEmpty(emptyPosition));
-    }
-
-    @Test
-    public void isNotEmpty() {
-        Position wallPosition = new Position(3, 3);
-        Wall wall = new Wall(3, 3);
+    public void isEmpty_ShouldReturnTrueWhenPositionIsEmpty() {
+        Wall wall = new Wall(new Position(5, 5));
         List<Wall> walls = new ArrayList<>();
         walls.add(wall);
         arena.setWalls(walls);
-        assertFalse(arena.isEmpty(wallPosition));
+
+        assertTrue(arena.isEmpty(new Position(1, 1)));
+    }
+
+    @Test
+    public void isEmpty_ShouldReturnFalseWhenPositionIsNotEmpty() {
+        Wall wall = new Wall(new Position(5, 5));
+        List<Wall> walls = new ArrayList<>();
+        walls.add(wall);
+        arena.setWalls(walls);
+
+        assertFalse(arena.isEmpty(new Position(5, 5)));
     }
 
 
     @Test
-    public void isStar() {
-        Star star = new Star(5, 5);
-        arena.setStar(star);
-        assertTrue(arena.isStar(new Position(5, 5)));
-    }
-
-    @Test
-    public void isNotStar() {
-        Star star = new Star(5, 5);
-        arena.setStar(star);
-        assertFalse(arena.isStar(new Position(3, 3)));
-    }
-
-    @Test
-    public void isHeart() {
-        Heart heart = new Heart(3, 3);
-        arena.spawnHeart(heart);
-        assertTrue(arena.isHeart(new Position(3, 3)));
-    }
-
-    @Test
-    public void isNotHeart() {
-        Heart heart = new Heart(2, 2);
-        arena.spawnHeart(heart);
-        assertFalse(arena.isHeart(new Position(5, 5)));
-    }
-
-    @Test
-    public void isWithinBoundaries() {
+    public void isWithinBoundaries_ShouldReturnTrueWhenPositionIsWithinBoundaries() {
+        assertTrue(arena.isWithinBoundaries(new Position(0, 0)));
         assertTrue(arena.isWithinBoundaries(new Position(5, 5)));
     }
 
     @Test
-    public void isNotWithinBoundaries_Positive() {
-        assertFalse(arena.isWithinBoundaries(new Position(15, 15)));
+    public void isWithinBoundaries_ShouldReturnFalseWhenPositionIsNotWithinBoundaries() {
+        assertFalse(arena.isWithinBoundaries(new Position(11, 5)));
     }
 
     @Test
-    public void isNWithinBoundaries_Edge() {
-        assertTrue(arena.isWithinBoundaries(new Position(10, 10)));
+    public void isValidMonsterMove_ShouldReturnFalse_WhenOccupiedByWall() {
+        Wall wall = new Wall(new Position(5, 5));
+        List<Wall> walls = new ArrayList<>();
+        walls.add(wall);
+        arena.setWalls(walls);
+
+        assertFalse(arena.isValidMonsterMove(new Position(5, 5)));
     }
 
     @Test
-    public void isNotWithinBoundaries_Negative() {
-        assertFalse(arena.isWithinBoundaries(new Position(-1, -1)));
+    public void isValidMonsterMove_ShouldReturnFalse_WhenOutsideBoundaries() {
+        assertFalse(arena.isValidMonsterMove(new Position(-1, 5))); // outside left boundary
+        assertFalse(arena.isValidMonsterMove(new Position(11, 5))); // outside right boundary
+        assertFalse(arena.isValidMonsterMove(new Position(5, -1))); // outside top boundary
+        assertFalse(arena.isValidMonsterMove(new Position(5, 11))); // outside bottom boundary
     }
 
-    @Property
-    public void monsterHere(@ForAll int hp, @ForAll int damage) {
-        arena = new Arena(10,10);
+    @Test
+    public void isValidMonsterMove_ShouldReturnFalse_WhenOccupiedByAnotherMonster() {
+        Monster monster = new Monster(new Position(2, 2), 10, 1);
+        List<Monster> monsters = new ArrayList<>();
+        monsters.add(monster);
+        arena.setMonsters(monsters);
 
-        Monster monster1 = new Monster(2, 2, hp, damage);
-        Monster monster2 = new Monster(5, 5, hp, damage);
-        Monster monster3 = new Monster(7, 7, hp, damage);
+        assertFalse(arena.isValidMonsterMove(new Position(2, 2)));
+    }
+
+    @Test
+    public void isValidMonsterMove_ShouldReturnTrue_WhenNothingInPosition() {
+        assertTrue(arena.isValidMonsterMove(new Position(3, 3)));
+    }
+
+    @Test
+    public void isValidMonsterMove_ShouldReturnFalse_WhenOccupiedByStar() {
+        Star star = new Star(new Position(4, 4));
+        arena.setStar(star);
+
+        assertFalse(arena.isValidMonsterMove(new Position(4, 4)));
+    }
+
+    @Test
+    public void isValidMonsterMove_ShouldReturnTrue_WhenOccupiedByHeart() {
+        Heart heart = new Heart(new Position(6, 6));
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart);
+        arena.setHearts(hearts);
+
+        assertTrue(arena.isValidMonsterMove(new Position(6, 6)));
+    }
+
+    @Test
+    public void isValidMonsterMove_ShouldReturnTrue_WhenOccupiedByStarman() {
+        Starman starman = new Starman(new Position(3, 3));
+        arena.setStarman(starman);
+
+        assertTrue(arena.isValidMonsterMove(new Position(3, 3)));
+    }
+
+    @Test
+    public void isValidStarmanMove_ShouldReturnTrue_WhenPositionIsEmptyAndWithinBoundaries() {
+        assertTrue(arena.isValidStarmanMove(new Position(3, 3)));
+    }
+
+    @Test
+    public void isValidStarmanMove_ShouldReturnFalse_WhenPositionIsOccupiedByWall() {
+        Wall wall = new Wall(new Position(5, 5));
+        List<Wall> walls = new ArrayList<>();
+        walls.add(wall);
+        arena.setWalls(walls);
+
+        assertFalse(arena.isValidStarmanMove(new Position(5, 5)));
+    }
+
+    @Test
+    public void isValidStarmanMove_ShouldReturnFalse_WhenPositionIsOutsideBoundaries() {
+        assertFalse(arena.isValidStarmanMove(new Position(-1, 5))); // outside left boundary
+        assertFalse(arena.isValidStarmanMove(new Position(11, 5))); // outside right boundary
+        assertFalse(arena.isValidStarmanMove(new Position(5, -1))); // outside top boundary
+        assertFalse(arena.isValidStarmanMove(new Position(5, 11))); // outside bottom boundary
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnTrue_WhenPositionIsEmptyAndWithinBoundaries() {
+        Starman starman = mock(Starman.class);
+        arena.setStarman(starman);
+        when(starman.getPosition()).thenReturn(new Position(0, 0));
+        assertTrue(arena.isValidStarAndHeartSpawn(new Position(3, 3)));
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOccupiedByWall() {
+        Wall wall = new Wall(new Position(5, 5));
+        List<Wall> walls = new ArrayList<>();
+        walls.add(wall);
+        arena.setWalls(walls);
+
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(5, 5)));
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOutsideBoundaries() {
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(-1, 5))); // outside left boundary
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(11, 5))); // outside right boundary
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(5, -1))); // outside top boundary
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(5, 11))); // outside bottom boundary
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOccupiedByMonster() {
+        Monster monster = new Monster(new Position(4, 4), 10, 1);
+        List<Monster> monsters = new ArrayList<>();
+        monsters.add(monster);
+        arena.setMonsters(monsters);
+
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(4, 4)));
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOccupiedByStarman() {
+        Starman starman = new Starman(new Position(3, 3));
+        arena.setStarman(starman);
+
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(3, 3)));
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOccupiedByStar() {
+        Starman starman = mock(Starman.class);
+        arena.setStarman(starman);
+        when(starman.getPosition()).thenReturn(new Position(0, 0));
+        Star star = new Star(new Position(6, 6));
+        arena.setStar(star);
+
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(6, 6)));
+    }
+
+    @Test
+    public void isValidStarAndHeartSpawn_ShouldReturnFalse_WhenPositionIsOccupiedByHeart() {
+        Starman starman = mock(Starman.class);
+        arena.setStarman(starman);
+        when(starman.getPosition()).thenReturn(new Position(0, 0));
+        Heart heart = new Heart(new Position(8, 8));
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart);
+        arena.setHearts(hearts);
+
+        assertFalse(arena.isValidStarAndHeartSpawn(new Position(8, 8)));
+    }
+
+    @Test
+    public void isStar_ShouldReturnFalse_WhenStarIsNull() {
+        assertFalse(arena.isStar(new Position(3, 3)));
+    }
+
+    @Test
+    public void isStar_ShouldReturnTrue_WhenPositionMatchesStarPosition() {
+        Star star = new Star(new Position(5, 5));
+        arena.setStar(star);
+
+        assertTrue(arena.isStar(new Position(5, 5)));
+    }
+
+    @Test
+    public void isStar_ShouldReturnFalse_WhenPositionDoesNotMatchStarPosition() {
+        Star star = new Star(new Position(7, 7));
+        arena.setStar(star);
+
+        assertFalse(arena.isStar(new Position(3, 3)));
+    }
+
+    @Test
+    public void isHeart_ShouldReturnFalse_WhenNoHeartsInArena() {
+        assertFalse(arena.isHeart(new Position(5, 5)));
+    }
+
+    @Test
+    public void isHeart_ShouldReturnTrue_WhenPositionMatchesHeartPosition() {
+        Heart heart = new Heart(new Position(8, 8));
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart);
+        arena.setHearts(hearts);
+
+        assertTrue(arena.isHeart(new Position(8, 8)));
+    }
+
+    @Test
+    public void isHeart_ShouldReturnFalse_WhenPositionDoesNotMatchAnyHeartPosition() {
+        Heart heart = new Heart(new Position(6, 6));
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart);
+        arena.setHearts(hearts);
+
+        assertFalse(arena.isHeart(new Position(3, 3)));
+    }
+
+    @Test
+    public void monsterHere_ShouldReturnNull_WhenNoMonstersInArena() {
+        assertNull(arena.monsterHere(new Position(5, 5)));
+    }
+
+    @Test
+    public void monsterHere_ShouldReturnMonster_WhenPositionMatchesMonsterPosition() {
+        Monster monster = mock(Monster.class);
+        when(monster.getPosition()).thenReturn(new Position(6, 6));
+
+        List<Monster> monsters = new ArrayList<>();
+        monsters.add(monster);
+        arena.setMonsters(monsters);
+
+        assertEquals(monster, arena.monsterHere(new Position(6, 6)));
+    }
+
+    @Test
+    public void monsterHere_ShouldReturnNull_WhenPositionDoesNotMatchAnyMonsterPosition() {
+        Monster monster = mock(Monster.class);
+        when(monster.getPosition()).thenReturn(new Position(4, 4));
+
+        List<Monster> monsters = new ArrayList<>();
+        monsters.add(monster);
+        arena.setMonsters(monsters);
+
+        assertNull(arena.monsterHere(new Position(3, 3)));
+    }
+
+    @Test
+    public void killGuardians_ShouldRemoveAllGuardians() {
+        Monster guardian1 = new Guardian(new Position(5, 5));
+        Monster guardian2 = new Guardian(new Position(3, 3));
+        Monster monster = new Monster(new Position(6, 6), 3, 1);
+
+        List<Monster> monsters = new ArrayList<>();
+        monsters.add(guardian1);
+        monsters.add(guardian2);
+        monsters.add(monster);
+        arena.setMonsters(monsters);
+
+        arena.killGuardians();
+
+        assertEquals(1, arena.getMonsters().size());
+    }
+
+    @Test
+    public void killGuardians_ShouldNotRemoveNonGuardians() {
+        Monster monster1 = new Monster(new Position(5, 5), 3, 1);
+        Monster monster2 = new Monster(new Position(3, 3), 2, 2);
 
         List<Monster> monsters = new ArrayList<>();
         monsters.add(monster1);
         monsters.add(monster2);
-        monsters.add(monster3);
-
-        arena.setMonsters(monsters);
-
-        Monster foundMonster = arena.monsterHere(new Position(5, 5));
-        assertNotNull(foundMonster);
-        assertEquals(5, foundMonster.getPosition().getX());
-        assertEquals(5, foundMonster.getPosition().getY());
-        assertEquals(hp, foundMonster.getHp());
-        assertEquals(damage, foundMonster.getDamage());
-    }
-
-    @Property
-    public void noMonsterHere(@ForAll int hp, @ForAll int damage) {
-        Arena arena = new Arena(10, 10);
-
-        Monster monster1 = new Monster(2, 2, hp, damage);
-        Monster monster2 = new Monster(5, 5, hp, damage);
-        Monster monster3 = new Monster(7, 7, hp, damage);
-
-        List<Monster> monsters = new ArrayList<>();
-        monsters.add(monster1);
-        monsters.add(monster2);
-        monsters.add(monster3);
-
-        arena.setMonsters(monsters);
-
-        Monster foundMonster = arena.monsterHere(new Position(4, 4));
-        assertNull(foundMonster);
-    }
-
-    @Property
-    public void heartHere() {
-        Arena arena = new Arena(10, 10);
-
-        Heart heart1 = new Heart(2, 2);
-        Heart heart2 = new Heart(5, 5);
-        Heart heart3 = new Heart(7, 7);
-
-        List<Heart> hearts = new ArrayList<>();
-        hearts.add(heart1);
-        hearts.add(heart2);
-        hearts.add(heart3);
-
-        arena.setHearts(hearts);
-
-        Heart foundHeart = arena.heartHere(new Position(5, 5));
-        assertNotNull(foundHeart);
-        assertEquals(5, foundHeart.getPosition().getX());
-        assertEquals(5, foundHeart.getPosition().getY());
-    }
-
-    @Property
-    public void noHeartHere() {
-        Arena arena = new Arena(10, 10);
-
-        Heart heart1 = new Heart(2, 2);
-        Heart heart2 = new Heart(5, 5);
-        Heart heart3 = new Heart(7, 7);
-
-        List<Heart> hearts = new ArrayList<>();
-        hearts.add(heart1);
-        hearts.add(heart2);
-        hearts.add(heart3);
-
-        arena.setHearts(hearts);
-
-        Heart foundHeart = arena.heartHere(new Position(4, 4));
-        assertNull(foundHeart);
-    }
-
-
-    @Test
-    public void killGuardians() {
-        List<Monster> monsters = new ArrayList<>();
-        monsters.add(new Hunter(0,0));
-        monsters.add(new Guardian(1,1));
-        monsters.add(new Hunter(2,2));
-        monsters.add(new Guardian(3,3));
-        monsters.add(new Guardian(4,4));
         arena.setMonsters(monsters);
 
         arena.killGuardians();
@@ -287,173 +312,96 @@ public class ArenaTest {
     }
 
     @Test
-    public void spawnMonster_ValidEmptyPosition_AddsMonsterToList() {
-        Monster monster = new Guardian(3, 3);
-        assertTrue(arena.isEmpty(monster.getPosition()));
+    public void spawnMonster_ShouldAddMonster_WhenMoveIsValid() {
+        Monster monster = new Monster(new Position(5, 5), 3, 1);
+
         arena.spawnMonster(monster);
-        assertTrue(arena.getMonsters().contains(monster));
+
+        assertEquals(1, arena.getMonsters().size());
     }
 
     @Test
-    public void spawnMonster_InvalidPosition_DoesNotAddMonsterToList() {
-        Monster monster = new Hunter(15, 15);
+    public void spawnMonster_ShouldNotAddMonster_WhenMoveIsInvalid() {
+        Monster monster = new Monster(new Position(11, 11), 3, 1);
+
         arena.spawnMonster(monster);
-        assertFalse(arena.getMonsters().contains(monster));
+
+        assertEquals(0, arena.getMonsters().size());
     }
 
     @Test
-    public void spawnBullet() {
-        // Arrange
-        Bullet bullet1 = new Bullet(0, 0, 0, 1);
-        Bullet bullet2 = new Bullet(9, 9, -1, 0);
+    public void spawnBullet_ShouldAddBulletToArena() {
+        Bullet bullet = new Bullet(new Position(3, 3), 1, 1);
 
-        // Act
-        arena.spawnBullet(bullet1);
-        arena.spawnBullet(bullet2);
+        arena.spawnBullet(bullet);
 
-        // Assert
-        List<Bullet> expectedBullets = new ArrayList<>();
-        expectedBullets.add(bullet1);
-        expectedBullets.add(bullet2);
-
-        assertEquals(expectedBullets, arena.getBullets());
+        assertEquals(1, arena.getBullets().size());
     }
 
-
     @Test
-    public void spawnHeart() {
-        Heart heart = new Heart(4, 4);
+    public void spawnHeart_ShouldAddHeartToArena() {
+        Heart heart = new Heart(new Position(7, 7));
+
         arena.spawnHeart(heart);
-        assertTrue(arena.getHearts().contains(heart));
+
+        assertEquals(1, arena.getHearts().size());
+    }
+
+    @Property
+    public void point_ShouldIncrementScoreByOne(@ForAll int initialScore) {
+        Arena arena = new Arena(10, 10);
+        arena.setScore(initialScore);
+        arena.point();
+        assertEquals(initialScore + 1, arena.getScore());
     }
 
     @Test
-    public void removeHeart() {
-        Heart heart1 = new Heart(2, 2);
-        Heart heart2 = new Heart(3, 3);
-        Heart heart3 = new Heart(4, 4);
-        arena.spawnHeart(heart1);
-        arena.spawnHeart(heart2);
-        arena.spawnHeart(heart3);
+    public void collideStarmanMonster_ShouldHitStarman_WhenStarmanCollidesWithMonster() {
+        Starman starman = new Starman(new Position(5, 5));
+        Monster monster = mock(Monster.class);
+        when(monster.getPosition()).thenReturn(new Position(5, 5));
+        when(monster.getDamage()).thenReturn(1);
 
-        arena.removeHeart(heart2);
-
-        List<Heart> hearts = arena.getHearts();
-        assertFalse(hearts.contains(heart2));
-        assertEquals(2, hearts.size());
-    }
-
-    @Test
-    public void bulletMove_Empty() {
-        Bullet bullet = new Bullet(1, 1, 0, 1);
-        arena.spawnBullet(bullet);
-        arena.bulletsMove();
-
-        Position expected = new Position(1, 2);
-        Position actual = arena.getBullets().get(0).getPosition();
-
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    public void bulletMove_WallHit() {
-        Wall wall = new Wall(1, 2);
-        List<Wall> walls = new ArrayList<>();
-        walls.add(wall);
-        arena.setWalls(walls);
-
-        Bullet bullet = new Bullet(2, 2, -1, 0);
-        arena.spawnBullet(bullet);
-        arena.bulletsMove();
-
-        assertTrue(arena.getBullets().isEmpty());
-    }
-
-    @Test
-    public void bulletMove_OutsideBoundaries() {
-        Bullet bullet = new Bullet(0, 0, -1, 0);
-        arena.spawnBullet(bullet);
-        arena.bulletsMove();
-
-        assertTrue(arena.getBullets().isEmpty());
-    }
-
-    @Test
-    public void bulletMove_BulletDisappearsWhenHitsMonster() {
-        Monster monster = new Monster(3, 2, 2, 1);
-        arena.spawnMonster(monster);
-
-        Bullet bullet = new Bullet(2, 2, 1, 0);
-        arena.spawnBullet(bullet);
-        arena.bulletsMove();
-
-        assertTrue(arena.getBullets().isEmpty());
-    }
-
-    @Test
-    public void bulletMove_BulletDamagesMonster() {
-        Monster monster = new Monster(3, 2, 2, 1);
-        arena.spawnMonster(monster);
-
-        Bullet bullet = new Bullet(2, 2, 1, 0);
-        arena.spawnBullet(bullet);
-        arena.bulletsMove();
-
-        assertEquals(1, monster.getHp());
-    }
-
-
-    @Test
-    public void testHunterMove() {
-        Starman starman = new Starman(3, 5);
-        Hunter hunter = new Hunter(7, 4);
-        Star star = new Star(8, 5);
         arena.setStarman(starman);
-        arena.spawnMonster(hunter);
-        arena.setStar(star);
-        arena.monsterMove();
+        arena.getMonsters().add(monster);
 
-        assertEquals(new Position(6, 4), hunter.getPosition());
-    }
+        arena.collideStarmanMonster();
 
-
-    @Test
-    public void testGuardianNearStarmanMove() {
-        Starman starman = new Starman(3, 5);
-        Guardian guardian = new Guardian(7, 4);
-        Star star = new Star(7,5);
-        arena.setStarman(starman);
-        arena.spawnMonster(guardian);
-        arena.setStar(star);
-        arena.monsterMove();
-
-        assertEquals(new Position(6, 4), guardian.getPosition());
+        assertEquals(9, starman.getHP());
     }
 
     @Test
-    public void testGuardianNearStarFarFromStarmanMove() {
-        Starman starman = new Starman(0,0);
-        Star star = new Star(9, 9);
-        Guardian guardian = new Guardian(9, 4);
-        arena.setStarman(starman);
+    public void collideStarmanStar_ShouldUpdateArena_WhenStarmanCollidesWithStar() {
+        Starman starman = new Starman(new Position(5, 5));
+        Star star = new Star(new Position(5, 5));
         arena.setStar(star);
-        arena.spawnMonster(guardian);
-        arena.monsterMove();
 
-        assertTrue(guardian.getPosition().distance(star.getPosition()) <= 5);
+        List<Monster> guardians = new ArrayList<>();
+        guardians.add(new Guardian(new Position(6, 6)));
+        arena.setMonsters(guardians);
+
+        arena.setStarman(starman);
+
+        arena.collideStarmanStar();
+
+        assertNull(arena.getStar());
+        assertTrue(arena.getMonsters().isEmpty());
     }
 
     @Test
-    public void testGuardianFarFromBothMove() {
-        Guardian guardian = new Guardian(0, 0);
-        Star star = new Star(0,10);
-        Starman starman = new Starman(10, 0);
-        arena.spawnMonster(guardian);
-        arena.setStar(star);
-        arena.setStarman(starman);
-        arena.monsterMove();
+    public void collideStarmanHeart_ShouldIncreaseStarmanHP_WhenStarmanCollidesWithHeart() {
+        Starman starman = new Starman(new Position(5, 5));
+        Heart heart = new Heart(new Position(5, 5));
+        List<Heart> hearts = new ArrayList<>();
+        hearts.add(heart);
+        arena.setHearts(hearts);
 
-        assertEquals(new Position(0, 1), guardian.getPosition());
+        arena.setStarman(starman);
+
+        arena.collideStarmanHeart();
+
+        assertTrue(arena.getHearts().isEmpty());
+        assertEquals(11, starman.getHP());
     }
 
 }

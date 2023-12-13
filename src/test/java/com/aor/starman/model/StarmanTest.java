@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class StarmanTest {
+    //atualizado
     @Property
     void initialHP (@ForAll int x, @ForAll int y) {
         Starman starman = new Starman(x, y);

@@ -6,6 +6,7 @@ import net.jqwik.api.Property;
 import org.junit.jupiter.api.Test;
 
 public class PositionTest {
+    //atualizado
     private Position position;
 
     @Property
