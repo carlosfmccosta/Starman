@@ -22,8 +22,6 @@ public class ArenaViewerTest {
         arena = new Arena(10, 10);
         gui = Mockito.mock(GUI.class);
         viewer = new GameViewer(arena);
-        
-        arena.setStarman(new Starman(5, 8));
     }
 
 
