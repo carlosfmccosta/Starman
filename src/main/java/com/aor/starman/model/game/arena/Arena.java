@@ -10,7 +10,7 @@ public class Arena {
     private final int width;
     private final int height;
 
-    private Starman starman;
+    private Starman starman = new Starman(0,0);
 
     private List<Wall> walls = new ArrayList<>();
 
