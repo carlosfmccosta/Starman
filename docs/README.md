@@ -38,7 +38,7 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 
 ### DESIGN
 
-#### O JOGO TEM MUITAS COMPONENTES
+#### ESTRUTURA GERAL
 
 **Problem in Context**
 - Num jogo desta natureza, é necessário gerir várias componentes. Não só é preciso lidar com os vários elementos da arena, mantendo as suas posições, vidas e outros atributos coordenados, como ainda se deve tornar o conteúdo desejado visível e tem de se definir como o jogo se comporta dadas as ações do jogador. Além disso, é necessário gerir os vários estados do jogo, como o Menu, o jogo em si, o estado de pausa, etc.
@@ -48,6 +48,7 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 
 **Implementation**
 ![img.png](images/img.png)
+![STARMAN.drawio.png](..%2F..%2F..%2FDropbox%2FMy%20PC%20%28LAPTOP-CBV6DL8H%29%2FDownloads%2FSTARMAN.drawio.png)
 
 **Consequences**
 - Com esta estrutura, o projeto torna-se mais acessível, já que as preocupações estão separadas, tornando o código mais mantível, pois uma mudança numa das componentes de MVC não indica necessariamente uma mudança nas outras componentes, e facilita o desenvolvimento paralelo do projeto por diferentes membros do grupo.
@@ -63,9 +64,18 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 - Neste jogo, o movimento de cada monstro está dependente da sua posição relativa à estrela e a Starman e do tipo de monstro que é. Hunters seguem sempre Starman. Guardians só seguem starman se este estiver perto. Caso contrário, se se encontrarem nas proximidades da estrela, movem-se aleatoriamente perto desta. Senão, procuram aproximar-se da estrela. Assim, um único método para definir estas opções de movimento seria demasiado complexo.
 
 **The Pattern**
-- Para contrariar isso, foi aplicado um State Pattern aos monstros. Monstros têm um estado como atributo. Estes estados têm métodos de movimentos definidos: um segue Starman, outro segue a estrela e outro move-se aleatoriamente na sua proximmidade. Por sua vez, monstros podem atualizar o estado, dependendo da sua posição e tipo. Isto é feito no início da função de movimento do monstro, que chama o movimento definido no seu estado.
+- Para contrariar isso, foi aplicado um State Pattern aos monstros, que lhes permite alterar o seu comportamento de acordo com um estado interno.
 
 **Implementation**
+- Foram criados 3 estados, GuardStarState, ApproachStarState e FollowStarmanState, que implementam a interface MonsterState e que têm funções para o movimento de um monstro numa arena.
+- Em GuardStarState, o movimento é aleatório nas proximidades da estrela.
+- Em ApproachStarState, o movimento é em direção à estrela.
+- Em FollowStarmanState, o movimento é em direção a Starman.
+- Foi dado aos monstros o atributo state, do tipo MonsterState.
+- A função do movimento dos monstros atualiza o estado e de seguida chama a função do movimento do seu estado.
+- Na atualização de estado, o estado é FollowStarmanState se o monstro for Hunter ou se Starman estiver perto.
+- Caso contrário, se a estrela estiver perto, é GuardStarState.
+- Caso contrário, é ApproachStarState.
 
 **Consequences**
 - É mais fácil implementar novas opções de movimento, basta criar um novo estado e aplicá-lo na atualização de estado dos monstros.
@@ -99,6 +109,7 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 - Assim, foi usado um Strategy Pattern e também podem ser identificadas características de Facade Patter. O strategy Pattern usa uma interface para GUIs. Assim, é fácil adicionar novas GUIs ao código sem alterar nada, basta implementar a interface. Além disso, a classe LanternaGUI pode ser vista como uma interface para um subsistema complexo, permitindo-nos apenas incluir as que importam. Pode-se, então, considerar isto um Facade Pattern.
 
 **Implementation**
+- Foi criada a interface GUI, que pode ser implementada por qualquer GUI que queiramos usar (neste caso, Lanterna). Qualquer método que precise de uma GUI usa a interface, não a GUI específica.
 
 **Consequences**
 - Simplificação do uso da biblioteca Lanterna.
