@@ -8,7 +8,9 @@ import com.aor.starman.model.game.elements.Monster;
 import com.aor.starman.model.game.elements.Wall;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 public class BulletController extends GameController{
     private long lastMovement;
@@ -22,31 +24,42 @@ public class BulletController extends GameController{
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         shoot(action);
+
         if (time - lastMovement > 250) {
+            List<Bullet> bulletsToRemove = new ArrayList<>();
+
             Iterator<Bullet> bulletIterator = getModel().getBullets().iterator();
             while (bulletIterator.hasNext()) {
                 Bullet bullet = bulletIterator.next();
                 bullet.move();
+
+                boolean bulletRemoved = false;
 
                 Iterator<Monster> monsterIterator = getModel().getMonsters().iterator();
                 while (monsterIterator.hasNext()) {
                     Monster monster = monsterIterator.next();
                     if (monster.getPosition().equals(bullet.getPosition())) {
                         monster.hit();
-                        if (monster.dead()) monsterIterator.remove();
-                        bulletIterator.remove();
+                        if (monster.dead()) {
+                            monsterIterator.remove();
+                        }
+                        bulletsToRemove.add(bullet);
+                        bulletRemoved = true;
                         break;
                     }
                 }
 
-                for (Wall wall : getModel().getWalls()) {
-                    if (wall.getPosition().equals(bullet.getPosition())){
-                        bulletIterator.remove();
-                        break;
+                if (!bulletRemoved) {
+                    for (Wall wall : getModel().getWalls()) {
+                        if (wall.getPosition().equals(bullet.getPosition())) {
+                            bulletsToRemove.add(bullet);
+                            break;
+                        }
                     }
                 }
             }
 
+            getModel().getBullets().removeAll(bulletsToRemove);
             this.lastMovement = time;
         }
     }
