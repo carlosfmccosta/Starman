@@ -24,6 +24,25 @@ public class ArenaViewerTest {
         viewer = new GameViewer(arena);
     }
 
+    @Test
+    void drawStarman() throws IOException {
+        arena.setStarman(new Starman(5, 5));
+        viewer.draw(gui);
+
+        Mockito.verify(gui, Mockito.times(1)).drawStarman(new Position(5, 5));
+        Mockito.verify(gui, Mockito.times(1)).drawStarman(Mockito.any(Position.class));
+    }
+
+    @Test
+    void drawStar() throws IOException {
+        arena.setStar(new Star(5, 5));
+        viewer.draw(gui);
+
+        Mockito.verify(gui, Mockito.times(1)).drawStar(new Position(5, 5));
+        Mockito.verify(gui, Mockito.times(1)).drawStar(Mockito.any(Position.class));
+    }
+
+
 
     @Test
     void drawWalls() throws IOException{
@@ -35,6 +54,45 @@ public class ArenaViewerTest {
         Mockito.verify(gui, Mockito.times(1)).drawWall(new Position(3, 4));
         Mockito.verify(gui, Mockito.times(3)).drawWall(Mockito.any(Position.class));
     }
+
+    @Test
+    void drawBullets() throws IOException {
+        arena.setBullets(Arrays.asList(new Bullet(1, 2, 1, 1), new Bullet(2, 3, 3, 5), new Bullet(3, 4, 20, 230)));
+        viewer.draw(gui);
+
+        Mockito.verify(gui, Mockito.times(1)).drawBullet(new Position(1, 2));
+        Mockito.verify(gui, Mockito.times(1)).drawBullet(new Position(2, 3));
+        Mockito.verify(gui, Mockito.times(1)).drawBullet(new Position(3, 4));
+        Mockito.verify(gui, Mockito.times(3)).drawBullet(Mockito.any(Position.class));
+    }
+
+
+    @Test
+    void drawHearts() throws IOException {
+        arena.setHearts(Arrays.asList(new Heart(1, 2), new Heart(2, 3), new Heart(3, 4)));
+        viewer.draw(gui);
+
+        Mockito.verify(gui, Mockito.times(1)).drawHeart(new Position(1, 2));
+        Mockito.verify(gui, Mockito.times(1)).drawHeart(new Position(2, 3));
+        Mockito.verify(gui, Mockito.times(1)).drawHeart(new Position(3, 4));
+        Mockito.verify(gui, Mockito.times(3)).drawHeart(Mockito.any(Position.class));
+    }
+
+    @Test
+    void drawMonsters() throws IOException {
+        arena.setMonsters(Arrays.asList(new Hunter(1, 2), new Guardian(2, 3), new Hunter(3, 4)));
+        viewer.draw(gui);
+
+        Mockito.verify(gui, Mockito.times(2)).drawHunter(Mockito.any(Position.class));
+        Mockito.verify(gui, Mockito.times(1)).drawGuardian(new Position(2, 3));
+    }
+
+
+
+
+
+
+
 
 
 
