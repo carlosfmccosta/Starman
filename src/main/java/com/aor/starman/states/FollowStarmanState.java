@@ -1,6 +1,5 @@
 package com.aor.starman.states;
 
-import com.aor.starman.model.Position;
 import com.aor.starman.model.game.arena.Arena;
 import com.aor.starman.model.game.elements.Monster;
 import com.aor.starman.model.game.elements.Starman;
