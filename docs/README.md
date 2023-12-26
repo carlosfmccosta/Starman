@@ -48,7 +48,7 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 
 **Implementation**
 ![img.png](images/img.png)
-![STARMAN.drawio.png](..%2F..%2F..%2FDropbox%2FMy%20PC%20%28LAPTOP-CBV6DL8H%29%2FDownloads%2FSTARMAN.drawio.png)
+![UML.png](images/UML.png)
 
 **Consequences**
 - Com esta estrutura, o projeto torna-se mais acessível, já que as preocupações estão separadas, tornando o código mais mantível, pois uma mudança numa das componentes de MVC não indica necessariamente uma mudança nas outras componentes, e facilita o desenvolvimento paralelo do projeto por diferentes membros do grupo.
