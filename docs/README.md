@@ -2,7 +2,7 @@
 
 ### GAME DESCRIPTION
 
-IN THE YEAR 3023, EARTH IS RULED BY SCARY MONSTERS FROM MARS, WHO HAVE STARTED TO STEAL THE POWER OF SHOOTING STARS IN ORDER TO EXTERMINATE HUMANIY.
+IN THE YEAR 3023, EARTH IS RULED BY SCARY MONSTERS FROM MARS, WHO HAVE STARTED TO STEAL THE POWER OF SHOOTING STARS IN ORDER TO EXTERMINATE HUMANITY.
 
 THE STARS IN THE SKY, NOT WANTING THEIR POWER TO BE USED FOR EVIL, GIFTED BOWIE, ONE OF THE LAST SURVIVING HUMANS, A STAR CANNON, MAKING HIM THE LEGENDARY HERO STARMAN.
 
@@ -118,13 +118,18 @@ Este projeto foi elaborado por Carlos Costa (up202205908@fe.up.pt) e Diomaxi Mor
 
 
 
-#### KNOWN CODE SMELLS
+### KNOWN CODE SMELLS
 
 - Os code smells identificados anteriormente foram corrigidos. Não se identificou mais code smells relevantes. 
 
 ### TESTING
 Test Coverage:
 ![testCoverage.png](images%2FtestCoverage.png)
+
+
+### SOURCES
+
+- Este jogo tem como base o projeto 'Hero' (https://github.com/arestivo/hero-solid/).
 
 ### SELF-EVALUATION
 
